@@ -1,0 +1,38 @@
+[
+  {
+    "date": "2026.10",
+    "segments": [
+      { "text": "Our work on physics-informed graph convolutional networks for snow water equivalent estimation was accepted by " },
+      { "text": "Earth and Space Science", "strong": true },
+      { "text": "." }
+    ]
+  },
+  {
+    "date": "2026.09",
+    "segments": [
+      { "text": "HPC-Bench", "strong": true },
+      { "text": " was accepted to the NeurIPS 2026 Evaluations & Datasets Track (poster)." }
+    ]
+  },
+  {
+    "date": "2026.09",
+    "segments": [
+      { "text": "TileBench", "href": "https://arxiv.org/abs/2609.29067" },
+      { "text": ", our benchmark of Triton and cuTile programming models, was accepted to AACL 2026." }
+    ]
+  },
+  {
+    "date": "2025.09",
+    "segments": [
+      { "text": "Presented our study of LLM-driven HPC code optimization at " },
+      { "text": "ICPP Companion 2025", "strong": true },
+      { "text": "." }
+    ]
+  },
+  {
+    "date": "2024.08",
+    "segments": [
+      { "text": "Started my Computer Science Ph.D. at George Mason University, advised by Prof. Keren Zhou." }
+    ]
+  }
+]

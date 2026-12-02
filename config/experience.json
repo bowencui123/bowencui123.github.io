@@ -1,0 +1,19 @@
+[
+  {
+    "organization": "George Mason University",
+    "logo": "assets/logos/gmu.png",
+    "period": "2024 — Present",
+    "location": "Fairfax, VA, USA",
+    "role": "Graduate Research Assistant",
+    "details": [
+      {
+        "label": "Focus:",
+        "text": "LLM-driven optimization of HPC code (HPC-Bench and the ICPP 2025 study) and GPU kernel benchmarking across tile-based programming models (TileBench)."
+      },
+      {
+        "label": "Ongoing:",
+        "text": "HPC-Performance-AI (DOE Genesis Mission), an open benchmark infrastructure for performance prediction and optimization spanning GPU microbenchmarks, mini-applications and production scientific codes."
+      }
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "tilebench": {
+    "template": "narrative",
+    "name": "TileBench",
+    "category": "GPU KERNELS · TILE-BASED PROGRAMMING MODELS",
+    "takeaway": "Same operators, same semantics: where does each tile language win?",
+    "headline": "A controlled Triton vs. cuTile comparison",
+    "intro": "Tile-based programming models such as Triton and cuTile aim to simplify high-performance kernel development, but their practical performance, tuning behavior and usability are hard to compare. TileBench evaluates both on NVIDIA B200 GPUs under matched operator semantics and comparable implementation structures.",
+    "method": "Each of the 45 operators provides a PyTorch reference, verified Triton and cuTile implementations, standardized dtype and input-size sweeps, default and autotuned configurations, roofline-based metrics and profiling-guided diagnosis. A separate track evaluates LLM-generated Triton and cuTile kernels under the same iterative refinement protocol.",
+    "figure": "assets/publications/tilebench.png",
+    "figureCaption": "Figure 1 · TileBench overview: construction, execution and comparative analysis.",
+    "steps": [
+      { "title": "Curate", "text": "45 operators covering diverse AI-kernel patterns, each with a PyTorch reference." },
+      { "title": "Measure", "text": "Shared correctness checks, dtype and size sweeps, default and autotuned runs, roofline metrics." },
+      { "title": "Diagnose", "text": "Profiling-guided analysis of large performance gaps, plus LLM-generated kernels." }
+    ]
+  },
+  "llm-perf-understanding": {
+    "template": "narrative",
+    "name": "LLMs for HPC code optimization",
+    "category": "HPC · LLM-DRIVEN CODE OPTIMIZATION",
+    "takeaway": "LLMs follow optimization instructions well, but correctness and complex control flow remain hard.",
+    "headline": "Benchmarking LLM-optimized HPC code",
+    "intro": "LLMs are increasingly used for code completion, translation and optimization, but their ability to produce efficient and correct code in complex HPC settings has been underexplored. This study builds a benchmark suite spanning critical HPC computational motifs and evaluates code optimized by OpenAI o1, Claude-3.5 and Llama-3.2.",
+    "method": "Beyond basic computational kernels, an agent system integrates LLMs to assess their effectiveness on real HPC applications. Results are measured on execution time, correctness and understanding of HPC-specific concepts, and compared with traditional HPC optimization tools.",
+    "figure": "assets/publications/llm-hpc-optimization.png",
+    "figureCaption": "Figure 1 · Overview of the evaluation framework.",
+    "steps": [
+      { "title": "Prompt", "text": "Give LLMs the original code, metrics and problem description." },
+      { "title": "Optimize", "text": "Compare LLM-generated optimizations with traditional HPC tools." },
+      { "title": "Evaluate", "text": "Check HPC understanding, correctness and measured speedups." }
+    ]
+  }
+}

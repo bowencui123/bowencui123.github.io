@@ -1,0 +1,35 @@
+[
+  {
+    "title": "HPC-Bench",
+    "image": "assets/publications/hpc-bench.jpg",
+    "meta": "Benchmark",
+    "text": "A benchmark of 114 HPC workloads across 16 computational motifs evaluating LLM-driven optimization in serial CPU, OpenMP and CUDA. It combines reproducible builds, correctness checks and the Fast@k / Speedup@k metrics, and finds that reliable optimization becomes harder as the required speedup increases, particularly on CUDA.",
+    "note": "NeurIPS 2026 Evaluations & Datasets Track (accepted).",
+    "action": "paper"
+  },
+  {
+    "title": "TileBench",
+    "image": "assets/publications/tilebench.png",
+    "meta": "GPU Kernels",
+    "text": "A controlled benchmark comparing 45 operators in Triton and cuTile on NVIDIA B200. Matched semantics, autotuning, NCU/PTX diagnosis and LLM-generated kernels expose workload-dependent compiler and hardware performance differences.",
+    "action": "github",
+    "link": "https://github.com/Deep-Learning-Profiling-Tools/Tilebench"
+  },
+  {
+    "title": "HPC-Performance-AI",
+    "image": "assets/projects/hpc-performance-ai.jpg",
+    "meta": "HPC Infrastructure",
+    "text": "An ongoing framework for performance prediction and optimization in HPC applications. The open benchmark infrastructure spans GPU microbenchmarks, proxy/mini-applications and production scientific codes, with standardized build, execution, timing and validation workflows.",
+    "note": "Ongoing · DOE Genesis Mission research.",
+    "action": "github",
+    "link": "https://github.com/Deep-Learning-Profiling-Tools/HPC-Performance-AI"
+  },
+  {
+    "title": "LLM-Based HPC Optimization Study",
+    "image": "assets/publications/llm-hpc-optimization.png",
+    "meta": "LLM Evaluation",
+    "text": "An earlier study of 24 HPC programs across nine computational domains, comparing LLM-driven serial and parallel optimization against compiler-based tools. Its correctness and performance findings motivated the expanded HPC-Bench evaluation.",
+    "action": "paper",
+    "link": "https://doi.org/10.1145/3750720.3757280"
+  }
+]
