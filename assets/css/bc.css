@@ -724,3 +724,13 @@ a.date-row-t:hover { color: var(--accent); }
   .cv-row .y { font-size: 12px; }
   .proj-grid { grid-template-columns: 1fr; }
 }
+
+/* Phones: keep everything within the screen width. Without this the header
+   (and the GitHub contributions note) overflow, widening every page so the
+   menu button is cut off and fixed overlays such as the intro get stretched. */
+@media (max-width: 540px) {
+  .brand-divider, .brand-role { display: none; }
+  .hdr-inner { gap: 12px; }
+  .hdr-right { gap: 12px; }
+  .section-row .section-note { white-space: normal; text-align: right; }
+}
