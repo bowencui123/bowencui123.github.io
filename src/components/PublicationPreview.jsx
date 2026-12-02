@@ -104,7 +104,9 @@ export default function PublicationPreview({ paper, papers, onChange, onClose, o
         <div className="study-byline">
         <p className="study-authors">{paper.authors.map((author, i) => author.strong ? <strong key={i}>{author.text}</strong> : <React.Fragment key={i}>{author.text}</React.Fragment>)}</p>
         <div className="study-resources">
-          {(paper.pdfUrl || paper.link) && <button ref={paperButton} type="button" onClick={() => setPdfOpen(true)} aria-haspopup="dialog"><FileText aria-hidden="true" />Paper</button>}
+          {paper.pdfUrl
+            ? <button ref={paperButton} type="button" onClick={() => setPdfOpen(true)} aria-haspopup="dialog"><FileText aria-hidden="true" />Paper</button>
+            : paper.link && <a href={paper.link} target="_blank" rel="noreferrer"><FileText aria-hidden="true" />Paper</a>}
           {story.source && story.source !== paper.link && <a href={story.source} target="_blank" rel="noreferrer"><BookOpen aria-hidden="true" />Full text</a>}
           {paper.code && <a href={paper.code} target="_blank" rel="noreferrer"><Code aria-hidden="true" />Code</a>}
           <button type="button" onClick={event => onCopy(paper, event, false)}><Quote aria-hidden="true" /><span aria-live="polite">{copied === paper.id ? "Copied" : "Cite"}</span></button>

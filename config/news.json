@@ -10,7 +10,7 @@
   {
     "date": "2026.09",
     "segments": [
-      { "text": "HPC-Bench", "strong": true },
+      { "text": "HPC-Bench", "href": "https://arxiv.org/abs/2611.02752" },
       { "text": " was accepted to the NeurIPS 2026 Evaluations & Datasets Track (poster)." }
     ]
   },
@@ -18,7 +18,7 @@
     "date": "2026.09",
     "segments": [
       { "text": "TileBench", "href": "https://arxiv.org/abs/2609.29067" },
-      { "text": ", our benchmark of Triton and cuTile programming models, was accepted to AACL 2026." }
+      { "text": ", our benchmark of Triton and cuTile programming models, was accepted to Findings of IJCNLP-AACL 2026." }
     ]
   },
   {

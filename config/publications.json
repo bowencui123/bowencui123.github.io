@@ -1,8 +1,9 @@
 [
   {
     "id": "hpc-bench",
-    "image": "assets/publications/hpc-bench.jpg",
+    "image": "assets/publications/hpc-bench.png",
     "title": "HPC-Bench: A Comprehensive Benchmark for High Performance Computing Codes",
+    "abstract": "Large Language Models (LLMs) have shown strong capabilities in code generation and reasoning, motivating extensive benchmarks for evaluating functional correctness. However, performance optimization in High-Performance Computing (HPC) poses fundamentally different challenges that are not captured by existing evaluations: HPC performance depends on low-level code, intricate memory access patterns, and computational kernels embedded within sophisticated execution contexts. We introduce HPC-Bench, a performance-grounded benchmark for evaluating LLMs as optimizers of computational kernels in realistic HPC workloads, including 114 workloads across 16 HPC computational motifs. HPC-Bench provides a fully automated, end-to-end evaluation pipeline that combines program-level correctness verification with two correctness-gated metrics, Fast@k and Speedup@k, to characterize reliability and speedup under a fixed sampling budget. Our evaluation of three representative LLMs across serial CPU, OpenMP, and CUDA settings shows that stricter speedup requirements substantially reduce the probability of finding a correct and fast optimization. HPC-Bench is available at https://github.com/Deep-Learning-Profiling-Tools/HPC-Bench.",
     "authors": [
       { "text": "Bowen Cui", "strong": true },
       { "text": ", Junyu Yin, Tejas Ramesh, Leo Lim, Oscar Hernandez, and Keren Zhou" }
@@ -10,7 +11,10 @@
     "venue": "NeurIPS 2026 E&D",
     "venueType": "conference",
     "tags": ["LLMs", "HPC", "Benchmarking", "CUDA"],
-    "citation": "B. Cui, J. Yin, T. Ramesh, L. Lim, O. Hernandez, and K. Zhou, “HPC-Bench: A Comprehensive Benchmark for High Performance Computing Codes,” in Advances in Neural Information Processing Systems (NeurIPS), Evaluations & Datasets Track, 2026."
+    "link": "https://arxiv.org/abs/2611.02752",
+    "pdfUrl": "https://arxiv.org/pdf/2611.02752",
+    "code": "https://github.com/Deep-Learning-Profiling-Tools/HPC-Bench",
+    "citation": "B. Cui, J. Yin, T. Ramesh, L. Lim, O. Hernandez, and K. Zhou, “HPC-Bench: A Comprehensive Benchmark for High Performance Computing Codes,” in Advances in Neural Information Processing Systems (NeurIPS), Evaluations & Datasets Track, 2026. arXiv:2611.02752."
   },
   {
     "id": "tilebench",
@@ -21,13 +25,13 @@
       { "text": "Bowen Cui*", "strong": true },
       { "text": ", Zhongchun Zhou*, Hao Wu, Tejas Ramesh, Junyu Yin, Jialiang Gu, and Keren Zhou (* equal contribution)" }
     ],
-    "venue": "AACL 2026",
+    "venue": "AACL 2026 Findings",
     "venueType": "conference",
     "tags": ["Triton", "cuTile", "GPU Kernels", "Benchmarking"],
     "link": "https://arxiv.org/abs/2609.29067",
     "pdfUrl": "https://arxiv.org/pdf/2609.29067",
     "code": "https://github.com/Deep-Learning-Profiling-Tools/Tilebench",
-    "citation": "B. Cui, Z. Zhou, H. Wu, T. Ramesh, J. Yin, J. Gu, and K. Zhou, “TileBench: A Controlled Benchmark for Performance Evaluation and Bottleneck Diagnosis of Tile-Based Programming Models,” in Proceedings of AACL 2026. arXiv:2609.29067."
+    "citation": "B. Cui, Z. Zhou, H. Wu, T. Ramesh, J. Yin, J. Gu, and K. Zhou, “TileBench: A Controlled Benchmark for Performance Evaluation and Bottleneck Diagnosis of Tile-Based Programming Models,” in Findings of the Association for Computational Linguistics: IJCNLP-AACL 2026, 2026. arXiv:2609.29067."
   },
   {
     "id": "snow-water-gcn",
@@ -41,7 +45,24 @@
     "venue": "Earth and Space Science",
     "venueType": "journal",
     "tags": ["Graph Neural Networks", "Physics-Informed ML", "Snow Water Equivalent"],
-    "citation": "W.-T. Hung, Z. Sun, B. Cui, K. Zhou, N. Cristea, J. Pflug, A. Burgess, and D. Tong, “Estimating Regional Snow Water Equivalent Using a Physics-Informed Graph Convolution Network Model,” Earth and Space Science, 2026."
+    "link": "https://doi.org/10.1029/2025EA004970",
+    "citation": "W.-T. Hung, Z. Sun, B. Cui, K. Zhou, N. Cristea, J. Pflug, A. Burgess, and D. Tong, “Estimating Regional Snow Water Equivalent Using a Physics-Informed Graph Convolution Network Model,” Earth and Space Science, vol. 13, no. 11, e2025EA004970, 2026."
+  },
+  {
+    "id": "gpu-dsl-kernels",
+    "image": "assets/publications/gpu-dsl-kernels.jpg",
+    "title": "Benchmarking Programming Models for GPU and AI Accelerator Kernels",
+    "abstract": "High-performance kernels for GPUs and AI accelerators can be implemented through low-level representations such as PTX and SASS, general-purpose programming such as CUDA and domain specific languages (DSLs) such as Triton, cuTile, TileLang and AWS Neuron Kernel Interface (NKI). These DSLs abstract many low-level hardware optimizations, allowing programmers to focus more on algorithmic optimizations. However, there is limited prior research that has compared these DSLs’ programming models, and how their performance may differ among kernel operations. We present a benchmark suite of 45 kernels implemented comparably across Triton, cuTile, TileLang, and AWS NKI. Triton primarily uses pointer-based indexing, while cuTile, TileLang, and NKI use tile-based programming models. The benchmark kernels span convolutions, matrix multiplications, elementwise operations, reductions, and data layout transformations. Each kernel includes a PyTorch baseline and supports sweeps across input sizes, data types, and default and autotune configurations. NVIDIA kernels are implemented for the B200 GPU which includes support for 5th generation tensor-core operations such as tcgen05.mma, Tensor Memory for MMA accumulators, and Tensor Memory Accelerator (TMA). This benchmark helps compare how the underlying programming models of these DSLs affect kernel performance.",
+    "authors": [
+      { "text": "Aaroosh Rustagi, " },
+      { "text": "Bowen Cui", "strong": true },
+      { "text": ", and Keren Zhou" }
+    ],
+    "venue": "JSSR 2026",
+    "venueType": "journal",
+    "tags": ["Triton", "cuTile", "TileLang", "NKI"],
+    "link": "https://journals.gmu.edu/jssr/article/view/5727",
+    "citation": "A. Rustagi, B. Cui, and K. Zhou, “Benchmarking Programming Models for GPU and AI Accelerator Kernels,” Journal of Student-Scientists' Research, vol. 8, 2026. doi:10.13021/jssr2026.5727."
   },
   {
     "id": "llm-hpc-icpp",
@@ -56,6 +77,20 @@
     "tags": ["LLMs", "Code Optimization", "HPC"],
     "link": "https://doi.org/10.1145/3750720.3757280",
     "citation": "B. Cui, T. Ramesh, O. Hernandez, and K. Zhou, “Comprehensive Evaluation of LLMs in HPC Code Performance Optimization,” in Companion Proceedings of the 54th International Conference on Parallel Processing (ICPP Companion), AI4Dev Workshop, 2025. doi:10.1145/3750720.3757280."
+  },
+  {
+    "id": "swe-forecasting",
+    "image": "assets/publications/swe-forecasting.jpg",
+    "title": "Physics-Informed Graph Neural Network for SWE Forecasting",
+    "authors": [
+      { "text": "Ziheng Sun, Keren Zhou, " },
+      { "text": "Bowen Cui", "strong": true },
+      { "text": ", Nicoleta C. Cristea, Annie B. Burgess, and M. Liu" }
+    ],
+    "venue": "AGU Fall Meeting 2025",
+    "venueType": "conference",
+    "tags": ["Graph Neural Networks", "Physics-Informed ML", "Snow Water Equivalent"],
+    "citation": "Z. Sun, K. Zhou, B. Cui, N. C. Cristea, A. B. Burgess, and M. Liu, “Physics-Informed Graph Neural Network for SWE Forecasting,” AGU Fall Meeting Abstracts, 2025, H51T-0608."
   },
   {
     "id": "llm-perf-understanding",

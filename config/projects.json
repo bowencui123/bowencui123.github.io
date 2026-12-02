@@ -1,11 +1,12 @@
 [
   {
     "title": "HPC-Bench",
-    "image": "assets/publications/hpc-bench.jpg",
+    "image": "assets/publications/hpc-bench.png",
     "meta": "Benchmark",
     "text": "A benchmark of 114 HPC workloads across 16 computational motifs evaluating LLM-driven optimization in serial CPU, OpenMP and CUDA. It combines reproducible builds, correctness checks and the Fast@k / Speedup@k metrics, and finds that reliable optimization becomes harder as the required speedup increases, particularly on CUDA.",
     "note": "NeurIPS 2026 Evaluations & Datasets Track (accepted).",
-    "action": "paper"
+    "action": "github",
+    "link": "https://github.com/Deep-Learning-Profiling-Tools/HPC-Bench"
   },
   {
     "title": "TileBench",

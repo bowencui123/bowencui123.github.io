@@ -1,4 +1,20 @@
 {
+  "hpc-bench": {
+    "template": "narrative",
+    "name": "HPC-Bench",
+    "category": "HPC · LLMS AS CODE OPTIMIZERS",
+    "takeaway": "Correct is not enough: how often do LLMs find HPC code that is both correct and faster?",
+    "headline": "A correctness-gated benchmark for HPC optimization",
+    "intro": "HPC performance depends on low-level code, intricate memory access patterns and computational kernels embedded in sophisticated execution contexts, which functional-correctness benchmarks do not capture. HPC-Bench evaluates LLMs as optimizers of computational kernels in realistic HPC workloads: 114 workloads across 16 computational motifs.",
+    "method": "A fully automated pipeline builds a benchmark-specific prompt, samples candidate kernel replacements, splices each back into the original program, then compiles, executes, verifies and times it. Two correctness-gated metrics, Fast@k and Speedup@k, characterize reliability and speedup under a fixed sampling budget across serial CPU, OpenMP and CUDA settings.",
+    "figure": "assets/publications/hpc-bench-workflow.png",
+    "figureCaption": "Figure 1 · HPC-Bench workflow.",
+    "steps": [
+      { "title": "Prompt", "text": "Benchmark-specific prompt with the annotated kernel and compilation context." },
+      { "title": "Validate", "text": "Compile, execute and check every candidate against the baseline output." },
+      { "title": "Measure", "text": "Time correct candidates and report Fast@k and Speedup@k." }
+    ]
+  },
   "tilebench": {
     "template": "narrative",
     "name": "TileBench",

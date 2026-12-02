@@ -4,15 +4,15 @@
   "limit": 4,
   "cacheMinutes": 30,
   "daily": {
-    "enabled": true,
+    "enabled": false,
     "limit": 4,
     "cacheMinutes": 360,
     "keywords": [
-      "GPU Kernels",
-      "High Performance Computing",
-      "Code Optimization",
-      "LLM Agents",
-      "Compilers"
+      "GPU Kernel",
+      "Triton Kernel",
+      "CUDA Kernel",
+      "HPC Code Optimization",
+      "Tile-Based Programming"
     ]
   }
 }

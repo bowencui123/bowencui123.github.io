@@ -20,9 +20,10 @@ test("all custom layouts and a new paper without preview data render", async () 
       assert.equal((html.match(/id="study-abstract"/g) || []).length, 1);
       assert.ok(html.indexOf('id="study-abstract"') < html.indexOf('class="study-bottom"'));
       if (html.includes('aria-label="Method overview"')) assert.ok(html.indexOf('id="study-abstract"') < html.indexOf('aria-label="Method overview"'));
-      // The Paper button opens the reader, so it only appears when there is something to open.
-      if (paper.pdfUrl || paper.link) assert.match(html, /aria-haspopup="dialog"[^>]*>.*?Paper<\/button>/);
+      // Paper opens the built-in reader for a PDF, links out for a web page, and is absent otherwise.
+      if (paper.pdfUrl) assert.match(html, /aria-haspopup="dialog"[^>]*>.*?Paper<\/button>/);
       else assert.doesNotMatch(html, /Paper<\/button>/);
+      if (!paper.pdfUrl && paper.link) assert.match(html, new RegExp(`href="${paper.link}"[^>]*>.*?Paper</a>`));
       if (paper.code) assert.match(html, new RegExp(`href="${paper.code}"[^>]*>.*?Code</a>`));
       if (paper.id === "new-paper") {
         assert.match(html, /study--basic/);
