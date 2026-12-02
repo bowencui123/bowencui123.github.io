@@ -2,6 +2,7 @@
 layout: bc
 permalink: /
 short_title: "About"
+intro: true
 redirect_from:
   - /about/
   - /about.html
