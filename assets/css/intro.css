@@ -13,6 +13,7 @@ html.bc-intro-on .bc-intro {
   --fs: min(17vh, 11.5vw);
   --ink: #1d1d1d;
   --ink-2: #3a3a3a;
+  --ink-3: #6b6b68;
   --rule: #a9a9a6;
   display: block;
   position: fixed;
@@ -108,6 +109,35 @@ html.bc-intro-on .bc-intro {
 .bci-ico-l { left: 0.2em; }
 .bci-ico-r { right: 0.2em; }
 
+/* ---- skip hint: centred under the hero (above it on phones) ---- */
+.bci-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* hero centre is at 43%; its finished height is 1.81em of --fs */
+  top: calc(43% + var(--fs) * 1.2);
+  margin: 0;
+  text-align: center;
+  font-size: max(12px, calc(var(--fs) * 0.07));
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.bci-hint > span { animation: bci-breathe 2.4s ease-in-out 0.9s infinite; }
+.bci-hint-tap { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .bci-hint-key { display: none; }
+  .bci-hint-tap { display: inline; }
+}
+@keyframes bci-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
 /* ---- top bar ---- */
 .bci-nav {
   position: absolute;
@@ -153,10 +183,10 @@ html.bc-intro-on .bc-intro {
 }
 .bci-lead {
   flex: none;
-  width: calc(var(--fs) * 1.6);
+  width: min(calc(var(--fs) * 3.2), 440px);
   max-width: 42vw;
   margin: 0;
-  font-size: max(13px, calc(var(--fs) * 0.066));
+  font-size: max(14px, calc(var(--fs) * 0.075));
   line-height: 1.45;
   color: var(--ink-2);
 }
@@ -190,7 +220,22 @@ html.bc-intro-on .bc-intro {
 }
 .bci-enter:hover { background: #000000; }
 .bci-skip:focus-visible,
-.bci-enter:focus-visible { outline: 2px solid #1d1d1d; outline-offset: 3px; }
+.bci-enter:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---- dark theme: follows the site toggle (html[data-theme="dark"]) ---- */
+html[data-theme="dark"].bc-intro-on .bc-intro {
+  --ink: #ece9f2;
+  --ink-2: #b3acc0;
+  --ink-3: #8f889c;
+  --rule: #4a4258;
+  background: #17141d;
+}
+html[data-theme="dark"] .bci-paper { background: #1c1824; }
+html[data-theme="dark"] .bci-lines path { stroke: #2d2739; }
+html[data-theme="dark"] .bci-pill { background: #2a2433; }
+html[data-theme="dark"] .bci-hair { background: #6a6278; }
+html[data-theme="dark"] .bci-enter { background: #ece9f2; color: #17141d; }
+html[data-theme="dark"] .bci-enter:hover { background: #ffffff; }
 
 /* ---- phone: stack BO / pill / WEN, pill opens vertically ---- */
 @media (max-width: 720px) {
@@ -214,6 +259,12 @@ html.bc-intro-on .bc-intro {
     height: calc((100vw - 40px) / 1.85);
     transform: translateY(-50%);
   }
+  /* no room under the stack on short phones, so the hint sits above "BO":
+     the finished stack is 1.8em of --fs (two words + gaps) plus the pill height */
+  .bci-hint {
+    top: calc(47% - (var(--fs) * 1.8 + (100vw - 40px) / 1.85) / 2 - 40px);
+    font-size: 11.5px;
+  }
   .bci-nav { padding: 16px 20px 0; font-size: 12.5px; gap: 12px; }
   .bci-role { display: none; }
   .bci-foot {
@@ -225,6 +276,11 @@ html.bc-intro-on .bc-intro {
   .bci-lead { width: 100%; max-width: none; font-size: 13px; line-height: 1.5; }
   .bci-rule { margin-bottom: 0; }
   .bci-enter { font-size: 13px; padding: 0 18px; height: 38px; }
+}
+/* very short phones (e.g. 320×568): the summary line would run into "WEN";
+   it repeats the homepage lead anyway, so keep just the rule and the button */
+@media (max-width: 720px) and (max-height: 600px) {
+  .bci-lead { display: none; }
 }
 
 @media print {

@@ -34,6 +34,7 @@
   var nav = q('.bci-nav');
   var foot = q('.bci-foot');
   var rule = q('.bci-rule');
+  var hint = q('.bci-hint');
   var icons = el.querySelectorAll('.bci-ico');
 
   var phoneMQ = window.matchMedia('(max-width: 720px)');
@@ -42,17 +43,6 @@
   var holdTimer = null;
   var leaving = false;
   var gone = false;
-
-  /* ---------------- poster: prefer the self-hosted copy ---------------- */
-  (function pickPoster() {
-    var local = video.getAttribute('data-poster-local');
-    var remote = video.getAttribute('data-poster-remote');
-    if (remote) video.setAttribute('poster', remote);
-    if (!local) return;
-    var img = new Image();
-    img.onload = function () { video.setAttribute('poster', local); };
-    img.src = local;
-  })();
 
   /* ---------------- paper: ~15 white S-curves sweeping up-right ---------------- */
   (function drawLines() {
@@ -173,6 +163,15 @@
         { offset: 1, opacity: 0.85 }
       ]);
     }
+    // "Press any key to skip" comes in early, so the way out is clear from the start
+    if (hint) {
+      run(hint, [
+        { offset: 0, opacity: 0, transform: 'translateY(6px)' },
+        { offset: 0.08, opacity: 0, transform: 'translateY(6px)', easing: SLIDE },
+        { offset: 0.30, opacity: 1, transform: 'translateY(0)' },
+        { offset: 1, opacity: 1, transform: 'translateY(0)' }
+      ]);
+    }
 
     main.onfinish = function () {
       if (!leaving) holdTimer = setTimeout(leave, HOLD);
@@ -208,12 +207,15 @@
     setTimeout(cleanup, EXIT + 400); // in case onfinish never fires
   }
 
+  // Any key skips the intro. Lone modifiers and shortcut combos (Ctrl/Cmd/Alt + key)
+  // are left to the browser, so e.g. Cmd+R or Ctrl+T still work as usual.
+  var MODIFIER = /^(Shift|Control|Alt|AltGraph|Meta|OS|Super|Hyper|Fn|FnLock|CapsLock|NumLock|ScrollLock)$/;
+  var NAV_KEY = /^( |Spacebar|Enter|Tab|Arrow\w+|Page(Up|Down)|Home|End)$/;
   function onKey(e) {
-    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' ||
-        e.key === 'PageDown') {
-      e.preventDefault();
-      leave();
-    }
+    if (e.ctrlKey || e.metaKey || e.altKey || MODIFIER.test(e.key)) return;
+    // keys that would scroll or move focus on the page underneath are consumed
+    if (NAV_KEY.test(e.key)) e.preventDefault();
+    leave();
   }
 
   var lastW = window.innerWidth;

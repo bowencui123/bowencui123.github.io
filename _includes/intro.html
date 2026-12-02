@@ -4,6 +4,8 @@
   then the whole overlay fades away to the regular homepage.
   Adapted from the MotionSites "Wild pill hero" prompt.
   Shown once per browser session; ?intro=1 forces it, ?intro=0 skips it.
+  Any key, click, tap or scroll skips it (the .bci-hint line says so).
+  The clip and poster are self-hosted in assets/intro/.
   Behaviour lives in assets/js/intro.js, styles in assets/css/intro.css.
 -->
 <div id="bc-intro" class="bc-intro" role="dialog" aria-label="Welcome animation">
@@ -21,10 +23,8 @@
     <span class="bci-half bci-a">BO</span>
     <span class="bci-pill">
       <video class="bci-video" muted playsinline loop preload="auto"
-             data-poster-local="{{ '/assets/intro/poster.jpg' | relative_url }}"
-             data-poster-remote="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/726b168c-da47-4682-a255-cc3e02f89bae.jpg">
+             poster="{{ '/assets/intro/poster.jpg' | relative_url }}">
         <source src="{{ '/assets/intro/scene.mp4' | relative_url }}" type="video/mp4">
-        <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/175fbbcd-e50a-480c-bab2-ca16d4678322.mp4" type="video/mp4">
       </video>
       <span class="bci-hair"></span>
       <svg class="bci-ico bci-ico-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
@@ -36,6 +36,11 @@
     </span>
     <span class="bci-half bci-b">WEN</span>
   </div>
+
+  <p class="bci-hint">
+    <span class="bci-hint-key">Press any key to skip</span>
+    <span class="bci-hint-tap">Tap anywhere to skip</span>
+  </p>
 
   <div class="bci-foot">
     <p class="bci-lead"><span class="bci-cap">R</span>esearching AI infrastructure, GPU kernel performance, and LLM-driven optimization of high-performance computing workloads.</p>
