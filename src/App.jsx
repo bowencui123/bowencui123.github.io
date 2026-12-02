@@ -9,8 +9,27 @@ import "./css/Typography.css";
 import News from "./components/News.jsx";
 import Projects from "./components/Projects.jsx";
 import AcademicBackground from "./components/AcademicBackground.jsx";
+import { useEffect } from "react";
+
+// Sections render after the browser's own #anchor jump, so links such as
+// /#publications (and the redirects from the old site's URLs) would land at the top.
+// Scroll to the anchor once rendered, with the same header offset as the nav.
+function useInitialHashScroll() {
+    useEffect(() => {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        if (!id) return;
+        const go = () => {
+            const target = document.getElementById(id);
+            if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 70 });
+        };
+        requestAnimationFrame(go);
+        if (document.readyState !== "complete") window.addEventListener("load", go, { once: true });
+        return () => window.removeEventListener("load", go);
+    }, []);
+}
 
 function App() {
+    useInitialHashScroll();
     return (
         <div className="App">
             <Header />
