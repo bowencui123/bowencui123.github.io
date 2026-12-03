@@ -66,6 +66,11 @@ test("paper and code links are optional, and projects accept a paper action", ()
   config["publications.json"][0].code = "not-a-url";
   assert.match(validateConfigs(config).join("\n"), /publications.json\/0\/code/);
 });
+test("citation snapshot must point at existing publications", () => {
+  const config = loadConfigs();
+  config["citations.json"].papers = { "no-such-paper": 3 };
+  assert.match(validateConfigs(config).join("\n"), /citations.json\/papers\/no-such-paper: no publication/);
+});
 test("missing assets and invalid chart values are rejected", () => {
   const { config, comparison } = withSamplePreviews(loadConfigs());
   config["publication-previews.json"][comparison].rows[0].value = "2";

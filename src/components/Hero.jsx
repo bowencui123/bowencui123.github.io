@@ -4,6 +4,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FaGoogleScholar } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import { RiInstagramFill } from "react-icons/ri";
+import { SiSemanticscholar } from "react-icons/si";
 import { TbBrandOpenai } from "react-icons/tb";
 import { Camera, Cpu, Gauge, Server, Sparkles } from "lucide-react";
 import { hero } from "../siteConfig";
@@ -23,6 +24,7 @@ const socialIcons = {
   email: MdEmail,
   github: FaGithub,
   scholar: FaGoogleScholar,
+  semanticscholar: SiSemanticscholar,
   linkedin: FaLinkedin,
   instagram: RiInstagramFill,
 };

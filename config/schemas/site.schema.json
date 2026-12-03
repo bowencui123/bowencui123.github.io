@@ -114,6 +114,28 @@
         "properties": { "title": { "$ref": "#/$defs/text" }, "organization": { "type": "string" }, "year": { "type": "string" }, "description": { "type": "string" } }
       } } }
     },
+    "citations": {
+      "type": "object", "additionalProperties": false, "required": ["enabled", "asOf", "citations", "hIndex", "i10Index", "years"],
+      "description": "Snapshot of the Google Scholar profile, shown until live data loads (and if it cannot).",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "asOf": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "citations": { "type": "integer", "minimum": 0 }, "hIndex": { "type": "integer", "minimum": 0 }, "i10Index": { "type": "integer", "minimum": 0 },
+        "years": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["year", "count"],
+          "properties": { "year": { "type": "integer", "minimum": 1900, "maximum": 2200 }, "count": { "type": "integer", "minimum": 0 } } } },
+        "papers": { "type": "object", "description": "Citation count per publication ID.", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "semanticScholar": {
+          "type": "object", "additionalProperties": false, "required": ["asOf", "citations", "hIndex", "years"],
+          "description": "Snapshot of the Semantic Scholar author profile (linked in hero.json), shown until live data loads.",
+          "properties": {
+            "asOf": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+            "citations": { "type": "integer", "minimum": 0 }, "hIndex": { "type": "integer", "minimum": 0 }, "paperCount": { "type": "integer", "minimum": 0 },
+            "years": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["year", "count"],
+              "properties": { "year": { "type": "integer", "minimum": 1900, "maximum": 2200 }, "count": { "type": "integer", "minimum": 0 } } } }
+          }
+        }
+      }
+    },
     "theme": { "type": "object", "minProperties": 1, "propertyNames": { "pattern": "^--theme-[a-z-]+$" }, "additionalProperties": { "$ref": "#/$defs/text" } },
     "metric": {
       "type": "object", "additionalProperties": false, "required": ["label", "value"],

@@ -31,6 +31,8 @@ export { newsItems };
 export const site = siteData;
 
 export const scholarProfileUrl = heroData.socialLinks.find(link => link.icon === "scholar")?.url;
+export const semanticScholarUrl = heroData.socialLinks.find(link => link.icon === "semanticscholar")?.url;
+export const semanticScholarAuthorId = semanticScholarUrl?.match(/\/author\/(?:[^/]+\/)?(\d+)/)?.[1];
 export const publicationPreviews = Object.fromEntries(
   Object.entries(previewItems).map(([id, preview]) => [id, {
     ...preview,

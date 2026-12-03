@@ -1,0 +1,42 @@
+{
+  "enabled": true,
+  "asOf": "2026-12-03",
+  "citations": 24,
+  "hIndex": 3,
+  "i10Index": 1,
+  "years": [
+    {
+      "year": 2024,
+      "count": 3
+    },
+    {
+      "year": 2025,
+      "count": 10
+    },
+    {
+      "year": 2026,
+      "count": 11
+    }
+  ],
+  "papers": {
+    "llm-perf-understanding": 10,
+    "drl-portfolio": 9,
+    "llm-hpc-icpp": 5
+  },
+  "semanticScholar": {
+    "asOf": "2026-12-03",
+    "citations": 15,
+    "hIndex": 1,
+    "paperCount": 5,
+    "years": [
+      {
+        "year": 2025,
+        "count": 4
+      },
+      {
+        "year": 2026,
+        "count": 9
+      }
+    ]
+  }
+}
