@@ -67,7 +67,9 @@ export default function CodeRain() {
     };
 
     const draw = (now) => {
-      const color = parseColor(getComputedStyle(document.documentElement).getPropertyValue("--theme-code-rain-color"));
+      const vars = getComputedStyle(document.documentElement);
+      const color = parseColor(vars.getPropertyValue("--theme-code-rain-color"));
+      const opacity = parseFloat(vars.getPropertyValue("--theme-code-rain-opacity")) || 0.5;
       const fill = `rgb(${color.join(",")})`;
       for (const r of panes) {
         const ctx = r.ctx;
@@ -101,7 +103,7 @@ export default function CodeRain() {
             if (local < 0) continue;
             if (local < 180 && Math.random() < 0.4) b.cells[j] = glyph();
             const head = j === lead && age < b.reveal + 120;
-            ctx.globalAlpha = 0.5 * Math.min(1, local / 160) * fade * (head ? 1 : 0.62);
+            ctx.globalAlpha = opacity * Math.min(1, local / 160) * fade * (head ? 1 : 0.62);
             const text = b.cells[j];
             const w = ctx.measureText(text).width;
             const x = b.align === "R"
