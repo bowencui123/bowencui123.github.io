@@ -339,3 +339,28 @@
     object-fit: contain;
     flex: 0 0 auto;
 }
+
+/* Navigation, light/night toggle and (on narrow screens) the menu button */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.header-wrapper .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-left: 0.4rem;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #4b4f5c;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+.header-wrapper .theme-toggle:hover { color: var(--theme-text-color); background: rgba(88, 96, 155, 0.08); }
+.header-wrapper .theme-toggle:focus-visible { outline: 2px solid var(--theme-color-border); outline-offset: 2px; }
+.theme-toggle svg { width: 1.15rem; height: 1.15rem; stroke-width: 1.8; }

@@ -3,8 +3,9 @@ import "../css/CodeRain.css";
 
 /* PTX / SASS "compute bursts" in the empty side margins, ported from the previous
    version of this site: short instruction runs pop up at random spots, flicker
-   while "computing", hold, then fade. Colour comes from --theme-code-rain-color
-   in config/theme.jsonc. Skipped for prefers-reduced-motion and narrow layouts. */
+   while "computing", hold, then fade. Colours and opacity come from
+   --theme-code-rain-* in config/theme.jsonc (with -dark variants for night mode).
+   Skipped for prefers-reduced-motion and narrow layouts. */
 
 const GLYPHS = [
   // PTX
@@ -32,10 +33,18 @@ const MAX_BURSTS = 5, MIN_GUTTER = 52, GAP = 10;
 
 const glyph = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
 
-function parseColor(value) {
-  const hex = value.trim().replace("#", "");
-  if (/^[0-9a-f]{6}$/i.test(hex)) return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  return [100, 116, 139];
+// One or more 6-digit hex colours ("#22d3ee #76b900"); each burst picks one.
+function parseColors(value) {
+  const colors = (value.match(/#[0-9a-f]{6}\b/gi) || []).map((hex) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(",")})`);
+  return colors.length ? colors : ["rgb(100,116,139)"];
+}
+
+// Light theme reads --theme-code-rain-color / -opacity; night mode reads the -dark variants.
+function rainStyle() {
+  const vars = getComputedStyle(document.documentElement);
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  const read = (name) => (dark && vars.getPropertyValue(`${name}-dark`).trim()) || vars.getPropertyValue(name);
+  return { colors: parseColors(read("--theme-code-rain-color")), opacity: parseFloat(read("--theme-code-rain-opacity")) || 0.5 };
 }
 
 export default function CodeRain() {
@@ -67,17 +76,13 @@ export default function CodeRain() {
     };
 
     const draw = (now) => {
-      const vars = getComputedStyle(document.documentElement);
-      const color = parseColor(vars.getPropertyValue("--theme-code-rain-color"));
-      const opacity = parseFloat(vars.getPropertyValue("--theme-code-rain-opacity")) || 0.5;
-      const fill = `rgb(${color.join(",")})`;
+      const { colors, opacity } = rainStyle();
       for (const r of panes) {
         const ctx = r.ctx;
         ctx.setTransform(r.dpr, 0, 0, r.dpr, 0, 0);
         ctx.clearRect(0, 0, r.gutter, r.h);
         ctx.font = `600 ${r.fontSize}px ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
         ctx.textBaseline = "top";
-        ctx.fillStyle = fill;
 
         if (now - r.lastSpawn > r.nextGap && r.bursts.length < MAX_BURSTS) {
           r.lastSpawn = now;
@@ -88,6 +93,7 @@ export default function CodeRain() {
           const top = 70; // keep clear of the fixed header
           r.bursts.push({
             align: Math.random() < 0.45 ? "R" : "L", indents, cells, len, t0: now,
+            tone: Math.random(),
             y0: top + Math.random() * Math.max(1, r.h - top - len * r.lineH - 10),
             reveal: len * TYPE, total: len * TYPE + HOLD + FADE,
           });
@@ -98,6 +104,7 @@ export default function CodeRain() {
           const age = now - b.t0;
           const fade = age > b.reveal + HOLD ? Math.max(0, 1 - (age - b.reveal - HOLD) / FADE) : 1;
           const lead = Math.min(b.len - 1, Math.floor(age / TYPE));
+          ctx.fillStyle = colors[Math.floor(b.tone * colors.length)];
           for (let j = 0; j < b.len; j++) {
             const local = age - j * TYPE;
             if (local < 0) continue;

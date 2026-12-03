@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Award, GraduationCap, BookOpen, BriefcaseBusiness, FolderKanban, Newspaper, UserRound } from "lucide-react";
+import { Award, GraduationCap, BookOpen, BriefcaseBusiness, FolderKanban, Moon, Newspaper, Sun, UserRound } from "lucide-react";
 import "../css/Header.css";
+import useColorTheme from "../hooks/useColorTheme";
 import { hero, education, awards, isSectionVisible } from "../siteConfig";
 import recommendations from "../../config/paper-recommendations.json";
 import { isDailyPapersVisible } from "../utils/sectionVisibility";
@@ -26,6 +27,8 @@ const NAV = [
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [theme, toggleTheme] = useColorTheme();
+  const dark = theme === "dark";
   useEffect(() => {
     const updateHeader = () => setScrolled(window.scrollY >= 20);
     updateHeader();
@@ -42,11 +45,17 @@ export default function Header() {
       <button className="header-name brand-button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
         <img className="brand-logo" src={hero.brandLogo} alt={`${hero.name} logo`} />
       </button>
-      <button className={`hamburger ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}><span className="bar bar1" /><span className="bar bar2" /><span className="bar bar3" /></button>
-      <nav className={`header-nav ${menuOpen ? "show" : ""}`}>{NAV.map((item) => {
-        const Icon = item.icon;
-        return <button key={item.id} className="nav-item" onClick={() => handleClick(item.id)}><span className="nav-item-content"><Icon aria-hidden="true" />{item.label}</span></button>;
-      })}</nav>
+      <div className="header-actions">
+        <nav className={`header-nav ${menuOpen ? "show" : ""}`}>{NAV.map((item) => {
+          const Icon = item.icon;
+          return <button key={item.id} className="nav-item" onClick={() => handleClick(item.id)}><span className="nav-item-content"><Icon aria-hidden="true" />{item.label}</span></button>;
+        })}</nav>
+        <button className="theme-toggle" type="button" onClick={toggleTheme} aria-pressed={dark}
+          aria-label={dark ? "Switch to light mode" : "Switch to night mode"} title={dark ? "Light mode" : "Night mode"}>
+          {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+        </button>
+        <button className={`hamburger ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}><span className="bar bar1" /><span className="bar bar2" /><span className="bar bar3" /></button>
+      </div>
     </div></header>
   );
 }

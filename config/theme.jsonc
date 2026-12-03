@@ -12,5 +12,10 @@
   "--theme-color-translucent": "rgba(88, 96, 155, 0.2)", /* Translucent theme color for light borders and overlays. */
   "--theme-action-color": "#7467df", /* Background color for primary action buttons. */
   "--theme-action-hover": "#6154cc", /* Hover background color for primary action buttons. */
-  "--theme-code-rain-color": "#64748b" /* PTX / SASS instructions animated in the side margins (6-digit hex). */
+  /* PTX / SASS instructions animated in the side margins: one or more 6-digit hex
+     colours separated by spaces (each burst picks one), and their opacity (0–1). */
+  "--theme-code-rain-color": "#64748b",
+  "--theme-code-rain-opacity": "0.5",
+  "--theme-code-rain-color-dark": "#22d3ee #76b900", /* Night mode: cyan and GPU green. */
+  "--theme-code-rain-opacity-dark": "0.9"
 }
