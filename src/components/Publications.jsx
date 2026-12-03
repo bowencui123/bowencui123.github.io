@@ -1,4 +1,5 @@
 import React, { lazy, Suspense, useEffect, useState } from "react";
+import { SiHuggingface } from "react-icons/si";
 import { AiOutlineCheck, AiOutlineCopy, AiOutlineFileText, AiOutlineFundProjectionScreen, AiOutlineGithub } from "react-icons/ai";
 import "../css/Publications.css";
 import { publications } from "../siteConfig";
@@ -91,6 +92,7 @@ export default function Publications() {
               <div className="publication-links">
                 {paper.link && <a href={paper.link} target="_blank" rel="noreferrer"><AiOutlineFileText aria-hidden="true" />Paper</a>}
                 {paper.code && <a href={paper.code} target="_blank" rel="noreferrer"><AiOutlineGithub aria-hidden="true" />Code</a>}
+                {paper.huggingface && <a href={paper.huggingface} target="_blank" rel="noreferrer"><SiHuggingface aria-hidden="true" />Hugging Face</a>}
                 <button className={`publication-cite${copiedPaper === paper.id ? " is-copied" : ""}`} type="button" onClick={(event) => copyCitation(paper, event)}>
                   {copiedPaper === paper.id ? <AiOutlineCheck aria-hidden="true" /> : <AiOutlineCopy aria-hidden="true" />}
                   {copiedPaper === paper.id ? "Copied" : "Cite"}

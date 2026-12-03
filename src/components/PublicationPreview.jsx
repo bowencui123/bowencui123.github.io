@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useModalDialog } from "../hooks/useModalDialog";
+import { SiHuggingface } from "react-icons/si";
 import { ArrowLeft, ArrowRight, X, Maximize2, Minus, FileText, BookOpen, Quote, Code } from "lucide-react";
 import "@fontsource-variable/newsreader/wght.css";
 import { publicationPreviews as stories } from "../siteConfig";
@@ -109,6 +110,7 @@ export default function PublicationPreview({ paper, papers, onChange, onClose, o
             : paper.link && <a href={paper.link} target="_blank" rel="noreferrer"><FileText aria-hidden="true" />Paper</a>}
           {story.source && story.source !== paper.link && <a href={story.source} target="_blank" rel="noreferrer"><BookOpen aria-hidden="true" />Full text</a>}
           {paper.code && <a href={paper.code} target="_blank" rel="noreferrer"><Code aria-hidden="true" />Code</a>}
+          {paper.huggingface && <a href={paper.huggingface} target="_blank" rel="noreferrer"><SiHuggingface className="hf-icon" aria-hidden="true" />Hugging Face</a>}
           <button type="button" onClick={event => onCopy(paper, event, false)}><Quote aria-hidden="true" /><span aria-live="polite">{copied === paper.id ? "Copied" : "Cite"}</span></button>
         </div>
         </div>

@@ -111,3 +111,10 @@ test("poster PDFs must exist under public/", () => {
   config["publications.json"][0].poster = "/posters/notes.txt";
   assert.match(validateConfigs(config).join("\n"), /publications.json\/0\/poster/);
 });
+test("Hugging Face links must point to huggingface.co", () => {
+  const config = loadConfigs();
+  config["publications.json"][0].huggingface = "https://example.com/datasets/x";
+  assert.match(validateConfigs(config).join("\n"), /publications.json\/0\/huggingface/);
+  config["publications.json"][0].huggingface = "https://huggingface.co/papers/2611.02752";
+  assert.deepEqual(validateConfigs(config), []);
+});

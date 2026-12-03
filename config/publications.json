@@ -24,6 +24,7 @@
     "link": "https://arxiv.org/abs/2611.02752",
     "pdfUrl": "https://arxiv.org/pdf/2611.02752",
     "code": "https://github.com/Deep-Learning-Profiling-Tools/HPC-Bench",
+    "huggingface": "https://huggingface.co/datasets/bcui2/HPC-Bench",
     "poster": "/posters/HPC-Bench_Poster.pdf",
     "citation": "B. Cui, J. Yin, T. Ramesh, L. Lim, O. Hernandez, and K. Zhou, “HPC-Bench: A Comprehensive Benchmark for High Performance Computing Codes,” in Advances in Neural Information Processing Systems (NeurIPS), Evaluations & Datasets Track, 2026. arXiv:2611.02752."
   },
