@@ -3,6 +3,7 @@ import { AiOutlineCheck, AiOutlineCopy, AiOutlineFileText, AiOutlineGithub } fro
 import "../css/Publications.css";
 import { publications } from "../siteConfig";
 import { fetchScholarCitations, resolveCitationCount } from "../utils/scholarCitations";
+import CitationChart from "./CitationChart";
 
 const loadPublicationPreview = () => import("./PublicationPreview");
 const PublicationPreview = lazy(loadPublicationPreview);
@@ -54,9 +55,10 @@ export default function Publications() {
         ))}
       </div>
       <div className="card-title">Publications</div>
+      <CitationChart />
       <div className="publications-list">
         {publications.map((paper) => {
-          const citationCount = resolveCitationCount(paper.title, citationMap);
+          const citationCount = resolveCitationCount(paper, citationMap);
           return (
           <article className="publication-card" id={paper.id} key={paper.id}>
             <img className="publication-image" src={paper.image} alt="" loading="lazy" decoding="async" />

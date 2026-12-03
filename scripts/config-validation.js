@@ -13,6 +13,7 @@ export const configTypes = {
   "projects.json": "projects", "education.json": "education", "awards.json": "awards",
   "publication-previews.json": "previews", "theme.jsonc": "theme",
   "paper-recommendations.json": "recommendations",
+  "citations.json": "citations",
 };
 const schema = JSON.parse(fs.readFileSync(path.join(root, "config/schemas/site.schema.json"), "utf8"));
 const ajv = new Ajv({ allErrors: true, strict: false });
@@ -49,6 +50,9 @@ export function validateConfigs(configs, assetExists = file => fs.existsSync(pat
   for (const [index, paper] of configs["publications.json"].entries()) {
     if (ids.has(paper.id)) errors.push(`config/publications.json/${index}/id: duplicate ID "${paper.id}"`);
     ids.add(paper.id);
+  }
+  for (const id of Object.keys(configs["citations.json"].papers || {})) {
+    if (!ids.has(id)) errors.push(`config/citations.json/papers/${id}: no publication has this ID`);
   }
   for (const [id, story] of Object.entries(configs["publication-previews.json"])) {
     const at = `config/publication-previews.json/${id}`;
