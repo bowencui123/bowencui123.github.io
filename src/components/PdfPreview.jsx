@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useModalDialog } from "../hooks/useModalDialog";
-import { ArrowLeft, ArrowRight, Download, FileText, Maximize2, Minus, Plus, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Download, FileText, Maximize2, Minus, Plus, Presentation, X } from "lucide-react";
 import "../css/ResumePreview.css";
 import "../css/PaperWindow.css";
 import { loadPdfDocument } from "../utils/loadPdfDocument";
@@ -10,6 +10,8 @@ import { pdfSources } from "../utils/pdfSources";
 export default function PdfPreview({ url, name, onClose, kind = "resume", standalone = false }) {
   const titleId = useId();
   const isPaper = kind === "paper";
+  const isPoster = kind === "poster";
+  const maxZoom = isPoster ? 3 : 2;
   const dialog = useRef(null);
   const viewport = useRef(null);
   const toolsHost = useRef(null);
@@ -100,7 +102,7 @@ export default function PdfPreview({ url, name, onClose, kind = "resume", standa
     viewport.current.scrollTo({ top: 0, left: 0 });
   }
 
-  return createPortal(<dialog ref={dialog} className={`resume-preview${isPaper ? " paper-pdf-preview" : ""}${standalone ? " standalone-pdf-preview" : ""}`} aria-labelledby={titleId}
+  return createPortal(<dialog ref={dialog} className={`resume-preview${isPaper ? " paper-pdf-preview" : ""}${isPoster ? " poster-pdf-preview" : ""}${standalone ? " standalone-pdf-preview" : ""}`} aria-labelledby={titleId}
     onCancel={event => { event.preventDefault(); onClose(); }}
     onClick={event => { if (event.target === event.currentTarget) onClose(); }}
     onKeyDown={event => {
@@ -110,14 +112,14 @@ export default function PdfPreview({ url, name, onClose, kind = "resume", standa
       }
     }}>
     <header className="resume-heading">
-      <h2 id={titleId} className="resume-accessible-title">{name} — {isPaper ? "Paper PDF" : "Resume"}</h2>
+      <h2 id={titleId} className="resume-accessible-title">{name} — {isPaper ? "Paper PDF" : isPoster ? "Poster" : "Resume"}</h2>
       {isPaper ? <div className="resume-pagination" aria-label="PDF pages">
         <button type="button" disabled={page <= 1 || !pages || failed} onClick={() => turnPage(page - 1)} aria-label="Previous page"><ArrowLeft /></button>
         <span aria-live="polite">{pages ? `${page} / ${pages}` : "— / —"}</span>
         <button type="button" disabled={!pages || page >= pages || failed} onClick={() => turnPage(page + 1)} aria-label="Next page"><ArrowRight /></button>
         <span className="pdf-loading-slot" role="status" aria-label={rendering ? "Loading PDF page" : "PDF page ready"}>{rendering && <i className="pdf-loading-ring" />}</span>
-      </div> : <div className="resume-document-icon" title="Resume" aria-hidden="true">
-        {isPaper ? <FileText /> : <svg viewBox="0 0 28 28" fill="none">
+      </div> : <div className="resume-document-icon" title={isPoster ? "Poster" : "Resume"} aria-hidden="true">
+        {isPoster ? <Presentation /> : isPaper ? <FileText /> : <svg viewBox="0 0 28 28" fill="none">
           <rect x="3" y="4" width="22" height="20" rx="4" fill="currentColor" fillOpacity=".1" />
           <path d="M11 4H7a4 4 0 0 0-4 4v12a4 4 0 0 0 4 4h4V4Z" fill="currentColor" fillOpacity=".16" />
           <rect x="3" y="4" width="22" height="20" rx="4" stroke="currentColor" strokeWidth="1.3" />
@@ -129,7 +131,7 @@ export default function PdfPreview({ url, name, onClose, kind = "resume", standa
       <div className="resume-zoom" aria-label="PDF zoom">
         <button type="button" disabled={zoom <= .5} onClick={() => setZoom(value => Math.max(.5, value - .25))} title="Zoom out" aria-label="Zoom out"><Minus /></button>
         <button type="button" className="resume-scale" onClick={() => setZoom(1)} title="Reset zoom" aria-label={`Reset zoom, currently ${Math.round(zoom * 100)} percent`}>{Math.round(zoom * 100)}%</button>
-        <button type="button" disabled={zoom >= 2} onClick={() => setZoom(value => Math.min(2, value + .25))} title="Zoom in" aria-label="Zoom in"><Plus /></button>
+        <button type="button" disabled={zoom >= maxZoom} onClick={() => setZoom(value => Math.min(maxZoom, value + .25))} title="Zoom in" aria-label="Zoom in"><Plus /></button>
         <button type="button" className="resume-fit" onClick={() => { setFit(fitPage ? "width" : "page"); setZoom(1); viewport.current.scrollTo({ top: 0, left: 0 }); }} title={fitPage ? "Fit to width" : "Fit whole page"} aria-label={fitPage ? "Fit to width" : "Fit whole page"}><Maximize2 /></button>
       </div>
       <div className="resume-window-actions resume-actions">
@@ -145,7 +147,7 @@ export default function PdfPreview({ url, name, onClose, kind = "resume", standa
         <button type="button" disabled={!pages || page >= pages || failed} onClick={() => turnPage(page + 1)} aria-label="Next page"><ArrowRight /></button>
       </div>
     </div>}
-    <div className="resume-viewport" ref={viewport} tabIndex={0} aria-label={isPaper ? "Paper document" : "Resume document"}>
+    <div className="resume-viewport" ref={viewport} tabIndex={0} aria-label={isPaper ? "Paper document" : isPoster ? "Poster" : "Resume document"}>
       {slow && rendering && <div className="resume-message" role="status"><p>The PDF is taking longer to respond.</p><button type="button" onClick={() => { setSlow(false); setPages(0); setAttempt(value => value + 1); }}>Retry</button></div>}
       {failed ? errorMessage : Renderer ? <Renderer key={`${attempt}:${sourceIndex}`} url={url} source={sources[sourceIndex]} pages={pages} page={page} width={pageWidth} ratio={pageRatio}
         isPaper={isPaper} toolbarHost={toolsHost.current} onLoad={({ numPages }) => { setPages(numPages); setFailed(false); setSlow(false); }}

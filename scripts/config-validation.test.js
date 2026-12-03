@@ -104,3 +104,10 @@ test("fixed templates support minimal basic, narrative and legacy layout configs
   delete config["publication-previews.json"][comparison].template;
   assert.deepEqual(validateConfigs(config), []);
 });
+test("poster PDFs must exist under public/", () => {
+  const config = loadConfigs();
+  config["publications.json"][0].poster = "/posters/Missing_Poster.pdf";
+  assert.match(validateConfigs(config).join("\n"), /publications.json\/0\/poster: file not found/);
+  config["publications.json"][0].poster = "/posters/notes.txt";
+  assert.match(validateConfigs(config).join("\n"), /publications.json\/0\/poster/);
+});

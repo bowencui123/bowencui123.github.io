@@ -84,6 +84,7 @@
         "tags": { "type": "array", "items": { "$ref": "#/$defs/text" } },
         "link": { "$ref": "#/$defs/link", "description": "Optional paper page; the Paper button is hidden without it." }, "pdfUrl": { "type": "string", "pattern": "^https?://", "description": "Optional CORS-enabled remote PDF URL for the paper reader." }, "citation": { "$ref": "#/$defs/text" },
         "code": { "$ref": "#/$defs/link", "description": "Optional code repository; adds a Code button." },
+        "poster": { "type": "string", "pattern": "^(/[^\\s?#]+\\.pdf|https://[^\\s]+\\.pdf)$", "description": "Optional poster PDF (a path under public/, e.g. /posters/Name.pdf, or an https URL); adds a Poster button that opens it in the PDF viewer." },
         "authorTag": { "type": "object", "additionalProperties": false, "required": ["label", "type"], "properties": { "label": { "$ref": "#/$defs/text" }, "type": { "$ref": "#/$defs/text" } } }
       }
     } },

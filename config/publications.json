@@ -1,7 +1,7 @@
 [
   {
     "id": "hpc-bench",
-    "image": "assets/publications/hpc-bench.png",
+    "image": "assets/publications/hpc-bench-overview.png",
     "title": "HPC-Bench: A Comprehensive Benchmark for High Performance Computing Codes",
     "abstract": "Large Language Models (LLMs) have shown strong capabilities in code generation and reasoning, motivating extensive benchmarks for evaluating functional correctness. However, performance optimization in High-Performance Computing (HPC) poses fundamentally different challenges that are not captured by existing evaluations: HPC performance depends on low-level code, intricate memory access patterns, and computational kernels embedded within sophisticated execution contexts. We introduce HPC-Bench, a performance-grounded benchmark for evaluating LLMs as optimizers of computational kernels in realistic HPC workloads, including 114 workloads across 16 HPC computational motifs. HPC-Bench provides a fully automated, end-to-end evaluation pipeline that combines program-level correctness verification with two correctness-gated metrics, Fast@k and Speedup@k, to characterize reliability and speedup under a fixed sampling budget. Our evaluation of three representative LLMs across serial CPU, OpenMP, and CUDA settings shows that stricter speedup requirements substantially reduce the probability of finding a correct and fast optimization. HPC-Bench is available at https://github.com/Deep-Learning-Profiling-Tools/HPC-Bench.",
     "authors": [
@@ -24,6 +24,7 @@
     "link": "https://arxiv.org/abs/2611.02752",
     "pdfUrl": "https://arxiv.org/pdf/2611.02752",
     "code": "https://github.com/Deep-Learning-Profiling-Tools/HPC-Bench",
+    "poster": "/posters/HPC-Bench_Poster.pdf",
     "citation": "B. Cui, J. Yin, T. Ramesh, L. Lim, O. Hernandez, and K. Zhou, “HPC-Bench: A Comprehensive Benchmark for High Performance Computing Codes,” in Advances in Neural Information Processing Systems (NeurIPS), Evaluations & Datasets Track, 2026. arXiv:2611.02752."
   },
   {
@@ -51,6 +52,7 @@
     "link": "https://aclanthology.org/2026.findings-aacl.109/",
     "pdfUrl": "https://arxiv.org/pdf/2609.29067",
     "code": "https://github.com/Deep-Learning-Profiling-Tools/Tilebench",
+    "poster": "/posters/TileBench_Poster.pdf",
     "citation": "B. Cui, Z. Zhou, H. Wu, T. Ramesh, J. Yin, J. Gu, and K. Zhou, “TileBench: A Controlled Benchmark for Performance Evaluation and Bottleneck Diagnosis of Tile-Based Programming Models,” in Findings of the Association for Computational Linguistics: IJCNLP-AACL 2026, 2026. arXiv:2609.29067."
   },
   {

@@ -5,6 +5,7 @@ import sharp from 'sharp';
 
 const images = new Set([
   'publications/tilebench.png',
+  'publications/hpc-bench-overview.png',
   'publications/llm-hpc-optimization.png',
 ].map(path => fileURLToPath(new URL(`../src/assets/${path}`, import.meta.url))));
 
