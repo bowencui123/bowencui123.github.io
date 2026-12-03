@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useEffect, useState } from "react";
-import { AiOutlineCheck, AiOutlineCopy, AiOutlineFileText, AiOutlineGithub } from "react-icons/ai";
+import { AiOutlineCheck, AiOutlineCopy, AiOutlineFileText, AiOutlineFundProjectionScreen, AiOutlineGithub } from "react-icons/ai";
 import "../css/Publications.css";
 import { publications } from "../siteConfig";
 import { fetchScholarCitations, resolveCitationCount } from "../utils/scholarCitations";
@@ -7,6 +7,8 @@ import CitationChart from "./CitationChart";
 
 const loadPublicationPreview = () => import("./PublicationPreview");
 const PublicationPreview = lazy(loadPublicationPreview);
+const loadPdfPreview = () => import("./PdfPreview");
+const PdfPreview = lazy(loadPdfPreview);
 
 function copyText(text) {
   if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
@@ -26,6 +28,7 @@ export default function Publications() {
   const [bursts, setBursts] = useState([]);
   const [citationMap, setCitationMap] = useState({});
   const [abstractPaper, setAbstractPaper] = useState(null);
+  const [posterPaper, setPosterPaper] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -93,12 +96,17 @@ export default function Publications() {
                   {copiedPaper === paper.id ? "Copied" : "Cite"}
                 </button>
                 <span className="publication-citation-preview">{paper.citation}</span>
+                {paper.poster && <a href={paper.poster} target="_blank" rel="noreferrer" aria-haspopup="dialog"
+                  onPointerEnter={() => { void loadPdfPreview(); }} onFocus={() => { void loadPdfPreview(); }}
+                  onClick={(event) => { if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); setPosterPaper(paper); } }}>
+                  <AiOutlineFundProjectionScreen aria-hidden="true" />Poster</a>}
               </div>
             </div>
           </article>
           );
         })}
       </div>
+      {posterPaper && <Suspense fallback={null}><PdfPreview kind="poster" url={posterPaper.poster} name={posterPaper.title} onClose={() => setPosterPaper(null)} /></Suspense>}
       {abstractPaper && <Suspense fallback={null}><PublicationPreview paper={abstractPaper} papers={publications} onChange={setAbstractPaper} onClose={() => setAbstractPaper(null)} onCopy={copyCitation} copied={copiedPaper} /></Suspense>}
     </section>
   );

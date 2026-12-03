@@ -50,6 +50,9 @@ export function validateConfigs(configs, assetExists = file => fs.existsSync(pat
   for (const [index, paper] of configs["publications.json"].entries()) {
     if (ids.has(paper.id)) errors.push(`config/publications.json/${index}/id: duplicate ID "${paper.id}"`);
     ids.add(paper.id);
+    if (paper.poster?.startsWith("/") && (paper.poster.split("/").includes("..") || !fs.existsSync(path.join(root, "public", paper.poster)))) {
+      errors.push(`config/publications.json/${index}/poster: file not found in public/: ${paper.poster}`);
+    }
   }
   for (const id of Object.keys(configs["citations.json"].papers || {})) {
     if (!ids.has(id)) errors.push(`config/citations.json/papers/${id}: no publication has this ID`);
