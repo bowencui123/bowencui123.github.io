@@ -17,7 +17,13 @@
       "text": "AI Infrastructure"
     }
   ],
-  "primaryLinks": [],
+  "primaryLinks": [
+    {
+      "label": "Resume",
+      "url": "/Bowen_Cui_Resume.pdf",
+      "preview": "pdf"
+    }
+  ],
   "socialLinks": [
     {
       "label": "Email",

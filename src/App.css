@@ -55,8 +55,10 @@ header:where(.header-wrapper){
 
 /* ======== Left hero ======== */
 .left-hero {
-  position: fixed;
-  top: calc(50% + 20px);
+  /* Same place as before on the first screen, but scrolls away with the page
+     (absolute to the document instead of fixed to the window). */
+  position: absolute;
+  top: calc(50vh + 20px);
   left: 0;
   transform: translateY(-50%); /* Center vertically */
   width: 320px;

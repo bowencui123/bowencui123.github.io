@@ -96,3 +96,20 @@
     font-weight: normal;
     font-style: italic;
 }
+
+/* Visitor count under the social links (VisitCounter.jsx) */
+.visit-counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--theme-color-surface);
+    color: #6b6f7b;
+    font-size: 0.8rem;
+}
+.visit-counter svg { width: 0.95rem; height: 0.95rem; color: var(--theme-text-color); stroke-width: 1.8; }
+.visit-counter strong { color: var(--theme-text-color); font-weight: 600; }
+.visit-counter + .small-text { margin-top: 0.5rem; }
+html[data-theme="dark"] .visit-counter { color: #9aa0ae; }
