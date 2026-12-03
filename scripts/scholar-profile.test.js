@@ -17,6 +17,16 @@ test("Scholar markdown rows give per-paper citation counts", async () => {
     assert.equal(profile.papers[normalizeTitle("HPC-Bench: A Comprehensive Benchmark")], 0);
     assert.equal(Object.keys(profile.papers).length, 2);
     assert.equal(parseProfileMarkdown("no table here"), null);
+
+    const { citationsPerYear } = await server.ssrLoadModule("/src/utils/semanticScholar.js");
+    const years = citationsPerYear([
+      { citations: [{ year: 2026 }, { year: 2026 }, { year: 2024 }, { year: null }] },
+      { citations: [{ year: 2026 }] },
+      { citations: [] },
+    ]);
+    // years without citations inside the range are kept as zero; unknown years are skipped
+    assert.deepEqual(years, [{ year: 2024, count: 1 }, { year: 2025, count: 0 }, { year: 2026, count: 3 }]);
+    assert.deepEqual(citationsPerYear([]), []);
   } finally {
     await server.close();
   }

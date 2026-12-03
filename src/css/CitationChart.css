@@ -8,9 +8,10 @@
   --cite-muted: #6b6f7b;
   --cite-grid: #e3e5ec;
   --cite-surface: #fcfcfd;
+  --cite-track: #eef0f4;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: "stats chart" "source source";
+  grid-template-areas: "sources sources" "stats chart" "source source";
   gap: 0.9rem 2rem;
   align-items: end;
   margin: 0.4rem 0 1rem;
@@ -19,6 +20,23 @@
   border-radius: 10px;
   background: var(--cite-surface);
 }
+
+/* Source switch: a small segmented control above the figures */
+.citation-sources { grid-area: sources; display: inline-flex; justify-self: start; gap: 2px; padding: 2px; border-radius: 999px; background: var(--cite-track); }
+.citation-panel .citation-sources button {
+  padding: 3px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cite-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.citation-panel .citation-sources button:hover { color: var(--cite-ink); }
+.citation-panel .citation-sources button.is-active { background: var(--cite-surface); color: var(--cite-ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.citation-panel .citation-sources button:focus-visible { outline: 2px solid var(--cite-bar); outline-offset: 1px; }
 
 .citation-stats { grid-area: stats; display: flex; gap: 1.6rem; margin: 0; align-self: center; }
 .citation-stat { display: flex; flex-direction: column-reverse; gap: 0.1rem; }
@@ -79,7 +97,7 @@
 }
 
 @media (max-width: 720px) {
-  .citation-panel { grid-template-columns: 1fr; grid-template-areas: "stats" "chart" "source"; gap: 0.9rem; padding: 0.9rem 1rem 0.75rem; }
+  .citation-panel { grid-template-columns: 1fr; grid-template-areas: "sources" "stats" "chart" "source"; gap: 0.9rem; padding: 0.9rem 1rem 0.75rem; }
   .citation-stats { justify-content: space-between; }
   .citation-chart { justify-self: stretch; }
   .citation-chart-title { text-align: left; }
@@ -94,6 +112,7 @@ html[data-theme="dark"] .citation-panel {
   --cite-muted: #9aa0ae;
   --cite-grid: #2b2f3a;
   --cite-surface: #191c23;
+  --cite-track: #262a33;
   border-color: #2b2f3a;
 }
 html[data-theme="dark"] .chart-tooltip { background: #e5e7ee; color: #20242d; }

@@ -48,7 +48,7 @@
       "GPU Kernels",
       "Benchmarking"
     ],
-    "link": "https://arxiv.org/abs/2609.29067",
+    "link": "https://aclanthology.org/2026.findings-aacl.109/",
     "pdfUrl": "https://arxiv.org/pdf/2609.29067",
     "code": "https://github.com/Deep-Learning-Profiling-Tools/Tilebench",
     "citation": "B. Cui, Z. Zhou, H. Wu, T. Ramesh, J. Yin, J. Gu, and K. Zhou, “TileBench: A Controlled Benchmark for Performance Evaluation and Bottleneck Diagnosis of Tile-Based Programming Models,” in Findings of the Association for Computational Linguistics: IJCNLP-AACL 2026, 2026. arXiv:2609.29067."
@@ -146,6 +146,7 @@
       "Deep Reinforcement Learning",
       "Portfolio Management"
     ],
+    "link": "https://doi.org/10.1109/ICBDA55095.2022.9760351",
     "citation": "B. Cui, R. Sun, and J. Su, “A Novel Deep Reinforcement Learning Strategy in Financial Portfolio Management,” in 2022 7th International Conference on Big Data Analytics (ICBDA), 2022, pp. 341–348."
   }
 ]

@@ -1,36 +1,57 @@
 import { useEffect, useRef, useState } from "react";
 import snapshot from "../../config/citations.json";
-import { scholarProfileUrl } from "../siteConfig";
+import { scholarProfileUrl, semanticScholarUrl } from "../siteConfig";
 import { fetchScholarProfile } from "../utils/scholarProfile";
+import { fetchSemanticScholar } from "../utils/semanticScholar";
 import "../css/CitationChart.css";
 
-// Google Scholar summary for the Publications section: citation totals and a
-// citations-per-year column chart. Starts from the snapshot in
-// config/citations.json and switches to live profile data once it loads.
+// Citation summary for the Publications section: totals and a citations-per-year
+// column chart, switchable between Google Scholar and Semantic Scholar. Each source
+// starts from its snapshot in config/citations.json and switches to live data once it
+// loads; Semantic Scholar is only requested when its tab is opened.
 const BAR_MAX = 64; // px for the largest year; the value label sits above it
 
 const formatDate = (iso) => new Date(`${iso.slice(0, 10)}T00:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
 
-function fromSnapshot() {
-  return { citations: snapshot.citations, hIndex: snapshot.hIndex, i10Index: snapshot.i10Index, years: snapshot.years, asOf: snapshot.asOf };
-}
+const SOURCES = {
+  google: {
+    label: "Google Scholar",
+    url: scholarProfileUrl,
+    initial: () => ({ ...snapshot, stats: [["Citations", snapshot.citations], ["h-index", snapshot.hIndex], ["i10-index", snapshot.i10Index]] }),
+    load: () => fetchScholarProfile().then((p) => (p && Number.isFinite(p.citations) && p.years?.length
+      ? { years: p.years, asOf: p.fetchedAt, stats: [["Citations", p.citations], ["h-index", p.hIndex], ["i10-index", p.i10Index]] } : null)),
+  },
+  semantic: {
+    label: "Semantic Scholar",
+    url: semanticScholarUrl,
+    initial: () => {
+      const s = snapshot.semanticScholar;
+      return s && { ...s, stats: [["Citations", s.citations], ["h-index", s.hIndex], ["Papers", s.paperCount]] };
+    },
+    load: () => fetchSemanticScholar().then((p) => (p && Number.isFinite(p.citations)
+      ? { years: p.years, asOf: p.fetchedAt, stats: [["Citations", p.citations], ["h-index", p.hIndex], ["Papers", p.paperCount]] } : null)),
+  },
+};
 
 export default function CitationChart() {
-  const [data, setData] = useState(fromSnapshot);
+  const available = Object.keys(SOURCES).filter((key) => SOURCES[key].url && SOURCES[key].initial());
+  const [source, setSource] = useState(available[0]);
+  const [data, setData] = useState(() => Object.fromEntries(available.map((key) => [key, SOURCES[key].initial()])));
   const [tip, setTip] = useState(null);
   const plot = useRef(null);
 
+  // Each loader shares one request per page and caches it, so re-opening a tab is free.
   useEffect(() => {
+    if (!source) return undefined;
     let active = true;
-    fetchScholarProfile().then((profile) => {
-      if (!active || !profile || !Number.isFinite(profile.citations) || !profile.years?.length) return;
-      setData({ citations: profile.citations, hIndex: profile.hIndex, i10Index: profile.i10Index, years: profile.years, asOf: profile.fetchedAt });
-    });
+    SOURCES[source].load().then((live) => { if (active && live) setData((current) => ({ ...current, [source]: live })); }).catch(() => {});
     return () => { active = false; };
-  }, []);
+  }, [source]);
 
-  if (!snapshot.enabled) return null;
-  const max = Math.max(1, ...data.years.map((entry) => entry.count));
+  if (!snapshot.enabled || !source) return null;
+  const view = data[source];
+  const max = Math.max(1, ...view.years.map((entry) => entry.count));
+
   // The readout sits above the column's value label so it never covers it.
   const showTip = (entry, column) => {
     const box = plot.current?.getBoundingClientRect();
@@ -40,15 +61,19 @@ export default function CitationChart() {
 
   return (
     <div className="citation-panel">
+      {available.length > 1 && <div className="citation-sources" role="tablist" aria-label="Citation source">
+        {available.map((key) => <button key={key} type="button" role="tab" aria-selected={key === source}
+          className={key === source ? "is-active" : ""} onClick={() => { setTip(null); setSource(key); }}>{SOURCES[key].label}</button>)}
+      </div>}
       <dl className="citation-stats">
-        {[["Citations", data.citations], ["h-index", data.hIndex], ["i10-index", data.i10Index]].map(([label, value]) => (
+        {view.stats.map(([label, value]) => (
           <div className="citation-stat" key={label}><dt>{label}</dt><dd>{Number.isFinite(value) ? value.toLocaleString("en-US") : "–"}</dd></div>
         ))}
       </dl>
       <figure className="citation-chart">
         <figcaption className="citation-chart-title">Citations per year</figcaption>
         <div className="citation-plot" ref={plot} onPointerLeave={() => setTip(null)}>
-          {data.years.map((entry) => (
+          {view.years.map((entry) => (
             <div className="citation-col" key={entry.year} tabIndex={0} aria-label={`${entry.year}: ${entry.count} citation${entry.count === 1 ? "" : "s"}`}
               onPointerEnter={(event) => showTip(entry, event.currentTarget)}
               onFocus={(event) => showTip(entry, event.currentTarget)} onBlur={() => setTip(null)}>
@@ -64,14 +89,13 @@ export default function CitationChart() {
           </div>}
         </div>
         <table className="visually-hidden">
-          <caption>Google Scholar citations per year</caption>
+          <caption>{SOURCES[source].label} citations per year</caption>
           <thead><tr><th scope="col">Year</th><th scope="col">Citations</th></tr></thead>
-          <tbody>{data.years.map((entry) => <tr key={entry.year}><td>{entry.year}</td><td>{entry.count}</td></tr>)}</tbody>
+          <tbody>{view.years.map((entry) => <tr key={entry.year}><td>{entry.year}</td><td>{entry.count}</td></tr>)}</tbody>
         </table>
       </figure>
       <p className="citation-source">
-        Google Scholar · updated {formatDate(data.asOf)}
-        {scholarProfileUrl && <> · <a href={scholarProfileUrl} target="_blank" rel="noreferrer">profile →</a></>}
+        {SOURCES[source].label} · updated {formatDate(view.asOf)} · <a href={SOURCES[source].url} target="_blank" rel="noreferrer">profile →</a>
       </p>
     </div>
   );
