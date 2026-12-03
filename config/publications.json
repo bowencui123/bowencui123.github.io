@@ -24,6 +24,7 @@
     "link": "https://arxiv.org/abs/2611.02752",
     "pdfUrl": "https://arxiv.org/pdf/2611.02752",
     "code": "https://github.com/Deep-Learning-Profiling-Tools/HPC-Bench",
+    "huggingface": "https://huggingface.co/datasets/bcui2/HPC-Bench",
     "poster": "/posters/HPC-Bench_Poster.pdf",
     "citation": "B. Cui, J. Yin, T. Ramesh, L. Lim, O. Hernandez, and K. Zhou, “HPC-Bench: A Comprehensive Benchmark for High Performance Computing Codes,” in Advances in Neural Information Processing Systems (NeurIPS), Evaluations & Datasets Track, 2026. arXiv:2611.02752."
   },
@@ -52,6 +53,7 @@
     "link": "https://aclanthology.org/2026.findings-aacl.109/",
     "pdfUrl": "https://arxiv.org/pdf/2609.29067",
     "code": "https://github.com/Deep-Learning-Profiling-Tools/Tilebench",
+    "huggingface": "https://huggingface.co/datasets/bcui2/NCU_report",
     "poster": "/posters/TileBench_Poster.pdf",
     "citation": "B. Cui, Z. Zhou, H. Wu, T. Ramesh, J. Yin, J. Gu, and K. Zhou, “TileBench: A Controlled Benchmark for Performance Evaluation and Bottleneck Diagnosis of Tile-Based Programming Models,” in Findings of the Association for Computational Linguistics: IJCNLP-AACL 2026, 2026. arXiv:2609.29067."
   },

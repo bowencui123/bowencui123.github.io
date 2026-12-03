@@ -16,6 +16,8 @@
 .research-preview::backdrop { background: #25283738; }
 .research-preview * { box-sizing: border-box; }
 .research-preview svg { width: 16px; height: 16px; stroke-width: 1.5; flex-shrink: 0; }
+/* Filled brand logos (e.g. Hugging Face) must not get the outline stroke above. */
+.research-preview svg.hf-icon { stroke-width: 0; }
 .research-preview button { font: inherit; cursor: pointer; }
 .research-preview button::before, .research-preview a::before { content: none; }
 .research-preview button:focus:not(:focus-visible) { outline: none; }
