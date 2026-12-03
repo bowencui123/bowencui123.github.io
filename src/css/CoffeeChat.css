@@ -1,0 +1,218 @@
+/* Coffee chat: sidebar button (CoffeeChat.jsx) and booking dialog (CoffeeChatDialog.jsx). */
+
+/* ---- sidebar ---- */
+.meta-link .coffee-chat-trigger {
+  box-sizing: content-box;
+  gap: 0.45rem;
+  margin: 0 0 0.5rem;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--theme-color-surface);
+  color: var(--theme-text-color);
+  font: inherit;
+  font-family: 'Sigmar One', serif;
+}
+.meta-link .coffee-chat-trigger:hover { color: var(--theme-color-hover); }
+.meta-link .coffee-chat-trigger svg { width: 1rem; height: 1rem; stroke-width: 2; }
+.coffee-chat-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: -0.1rem 0 0.2rem;
+  color: #6b6f7b;
+  font-size: 0.75rem;
+}
+.coffee-chat-dot { width: 7px; height: 7px; border-radius: 50%; background: #2e9d57; box-shadow: 0 0 0 3px #2e9d5724; }
+html[data-theme="dark"] .coffee-chat-hint { color: #9aa0ae; }
+html[data-theme="dark"] .coffee-chat-dot { background: #4cc274; box-shadow: 0 0 0 3px #4cc27424; }
+
+/* ---- dialog ---- */
+.coffee-chat-dialog {
+  --cc-bg: rgb(249 250 253 / 95%);
+  --cc-text: #303747;
+  --cc-muted: #687086;
+  --cc-line: #58609b1c;
+  --cc-field: #ffffff;
+  --cc-field-border: #d5d9e6;
+  --cc-free: var(--theme-color);
+  --cc-busy: #d0d4e0;
+  --cc-chip: #ffffff;
+  --cc-primary: var(--theme-action-color, #7467df);
+  --cc-primary-hover: var(--theme-action-hover, #6154cc);
+  --cc-error: #b3261e;
+  box-sizing: border-box;
+  width: min(800px, calc(100vw - 48px));
+  max-width: none;
+  max-height: min(92dvh, 780px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #ffffffb3;
+  border-radius: 14px;
+  background: var(--cc-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 24px 80px #1b23402b;
+  color: var(--cc-text);
+  font: 14px/1.5 "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-align: left;
+}
+html[data-theme="dark"] .coffee-chat-dialog {
+  --cc-bg: rgb(25 28 35 / 97%);
+  --cc-text: #e5e7ee;
+  --cc-muted: #9aa0ae;
+  --cc-line: #ffffff14;
+  --cc-field: #20242d;
+  --cc-field-border: #3a3f4c;
+  --cc-busy: #353a48;
+  --cc-chip: #20242d;
+  --cc-primary: #5b63a8;
+  --cc-primary-hover: #6a72b8;
+  --cc-error: #ff8a80;
+  border-color: #2b2f3a;
+  box-shadow: 0 24px 80px #00000080;
+}
+.coffee-chat-dialog[open] { display: flex; flex-direction: column; }
+.coffee-chat-dialog::backdrop { background: #25283740; backdrop-filter: blur(2px); }
+.coffee-chat-dialog *, .coffee-chat-dialog *::before, .coffee-chat-dialog *::after { box-sizing: border-box; }
+.coffee-chat-dialog :is(button, input, textarea) { font: inherit; }
+.coffee-chat-dialog :is(button, a, input, textarea):focus-visible { outline: 2px solid var(--theme-color-soft); outline-offset: 2px; }
+.coffee-chat-dialog a { color: var(--theme-text-color); text-decoration: underline; text-underline-offset: 2px; }
+.coffee-chat-dialog svg { flex-shrink: 0; }
+.coffee-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.coffee-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 18px 18px 14px 20px;
+  border-bottom: 1px solid var(--cc-line);
+}
+.coffee-head h2 { margin: 1px 0 2px; color: var(--cc-text); font-size: 18px; line-height: 1.3; font-weight: 700; }
+.coffee-head p { margin: 0; color: var(--cc-muted); font-size: 13px; }
+.coffee-head-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--theme-color-surface-strong); color: var(--theme-text-color);
+}
+.coffee-head-icon svg { width: 20px; height: 20px; }
+.coffee-chat-dialog .coffee-close {
+  display: flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; padding: 0; border: 0; border-radius: 8px;
+  background: transparent; color: var(--cc-muted);
+}
+.coffee-chat-dialog .coffee-close:hover { background: var(--cc-line); color: var(--cc-text); }
+.coffee-close svg { width: 18px; height: 18px; }
+
+.coffee-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.coffee-availability { padding: 16px 20px 18px; border-right: 1px solid var(--cc-line); min-width: 0; }
+.coffee-form { display: flex; flex-direction: column; gap: 10px; padding: 16px 20px 18px; min-width: 0; }
+
+/* time zone switch */
+.coffee-zone { display: inline-flex; gap: 2px; margin-bottom: 12px; padding: 3px; border-radius: 9px; background: var(--cc-line); }
+.coffee-chat-dialog .coffee-zone button {
+  padding: 4px 10px; border: 0; border-radius: 7px;
+  background: transparent; color: var(--cc-muted); font-size: 12px; font-weight: 500;
+}
+.coffee-chat-dialog .coffee-zone button[aria-pressed="true"] { background: var(--cc-chip); color: var(--cc-text); box-shadow: 0 1px 3px #1b234014; }
+
+/* two weeks at a glance */
+.coffee-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.coffee-chat-dialog .coffee-day {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  min-width: 0; padding: 7px 8px 6px;
+  border: 1px solid var(--cc-line); border-radius: 9px;
+  background: var(--cc-chip); color: var(--cc-text); text-align: left; line-height: 1.25;
+}
+.coffee-chat-dialog .coffee-day:hover { border-color: var(--theme-color-border); }
+.coffee-chat-dialog .coffee-day[aria-pressed="true"] { border-color: var(--theme-color); box-shadow: 0 0 0 1px var(--theme-color); }
+.coffee-day-name { font-size: 12px; font-weight: 700; }
+.coffee-day-date { color: var(--cc-muted); font-size: 11px; white-space: nowrap; }
+.coffee-day-bar { display: flex; gap: 1px; width: 100%; height: 6px; margin: 5px 0 3px; }
+.coffee-day-bar i, .coffee-legend i { flex: 1; border-radius: 1px; background: var(--cc-busy); }
+.coffee-day-bar i.is-free, .coffee-legend i.is-free { background: var(--cc-free); }
+.coffee-day-count { color: var(--cc-muted); font-size: 10.5px; white-space: nowrap; }
+
+/* times of the selected day */
+.coffee-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; margin-top: 14px; }
+.coffee-chat-dialog .coffee-slot {
+  padding: 7px 6px; border: 1px solid var(--theme-color-pale); border-radius: 8px;
+  background: var(--cc-chip); color: var(--theme-text-color);
+  font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.coffee-chat-dialog .coffee-slot:hover:not(:disabled) { border-color: var(--theme-color); }
+.coffee-chat-dialog .coffee-slot[aria-pressed="true"] { border-color: var(--cc-primary); background: var(--cc-primary); color: #fff; }
+.coffee-chat-dialog .coffee-slot:disabled {
+  border-style: dashed; border-color: var(--cc-busy); background: transparent;
+  color: var(--cc-muted); font-weight: 400; text-decoration: line-through; opacity: .7; cursor: not-allowed;
+}
+
+.coffee-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 14px 0 0; color: var(--cc-muted); font-size: 11.5px; }
+.coffee-legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.coffee-legend i { flex: none; width: 14px; height: 6px; }
+.coffee-legend-note { flex-basis: 100%; }
+.coffee-note { margin: 10px 0 0; color: var(--cc-muted); font-size: 12px; }
+.coffee-message { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 36px 8px; color: var(--cc-muted); text-align: center; }
+.coffee-message p { margin: 0; }
+
+/* form */
+.coffee-selected { padding: 8px 11px; border-radius: 8px; background: var(--theme-color-surface); color: var(--cc-muted); font-size: 13px; }
+.coffee-selected.is-set { background: var(--theme-color-surface-strong); color: var(--theme-text-color); font-weight: 600; }
+.coffee-form label { display: flex; flex-direction: column; gap: 4px; color: var(--cc-text); font-size: 12.5px; font-weight: 600; }
+.coffee-optional { color: var(--cc-muted); font-weight: 400; }
+.coffee-form :is(input:not([type="radio"]), textarea) {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--cc-field-border); border-radius: 8px;
+  background: var(--cc-field); color: var(--cc-text); font-size: 14px; font-weight: 400;
+}
+.coffee-form textarea { resize: vertical; min-height: 72px; }
+.coffee-form :is(input, textarea):focus-visible { outline-offset: 0; border-color: transparent; }
+.coffee-form fieldset { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; border: 0; }
+.coffee-form legend { margin-bottom: 4px; padding: 0; color: var(--cc-text); font-size: 12.5px; font-weight: 600; }
+.coffee-form .coffee-radio { flex-direction: row; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 400; }
+.coffee-radio input { margin: 0; accent-color: var(--cc-primary); }
+.coffee-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.coffee-error { margin: 0; color: var(--cc-error); font-size: 13px; }
+.coffee-chat-dialog .coffee-primary, .coffee-chat-dialog .coffee-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 16px; border: 0; border-radius: 9px; font-weight: 600;
+}
+.coffee-chat-dialog .coffee-primary { background: var(--cc-primary); color: #fff; }
+.coffee-chat-dialog .coffee-primary:hover:not(:disabled) { background: var(--cc-primary-hover); }
+.coffee-chat-dialog .coffee-primary:disabled { opacity: .6; cursor: default; }
+.coffee-chat-dialog .coffee-secondary { background: var(--cc-line); color: var(--cc-text); }
+.coffee-primary svg, .coffee-secondary svg, .coffee-message svg { width: 16px; height: 16px; }
+.coffee-fineprint { margin: -2px 0 0; color: var(--cc-muted); font-size: 11.5px; text-align: center; }
+
+.coffee-done { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 34px 28px 30px; text-align: center; }
+.coffee-done > svg { width: 44px; height: 44px; color: #2e9d57; stroke-width: 1.6; }
+html[data-theme="dark"] .coffee-done > svg { color: #4cc274; }
+.coffee-done h3 { margin: 4px 0 0; font-size: 18px; }
+.coffee-done p { max-width: 440px; margin: 0 0 10px; color: var(--cc-muted); }
+.coffee-done strong { color: var(--cc-text); }
+
+.coffee-spin { animation: coffee-spin .9s linear infinite; }
+@keyframes coffee-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .coffee-spin { animation-duration: 2.4s; } }
+
+@media (max-width: 680px) {
+  .coffee-chat-dialog { width: calc(100vw - 24px); max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); border-radius: 14px; }
+  .coffee-head { padding: 14px 12px 12px 14px; gap: 10px; }
+  .coffee-head h2 { font-size: 16px; }
+  .coffee-head p { font-size: 12.5px; }
+  .coffee-head-icon { width: 34px; height: 34px; }
+  .coffee-body { grid-template-columns: minmax(0, 1fr); }
+  .coffee-availability { padding: 14px; border-right: 0; border-bottom: 1px solid var(--cc-line); }
+  .coffee-form { padding: 14px; }
+  .coffee-days { gap: 4px; }
+  .coffee-chat-dialog .coffee-day { padding: 6px 5px 5px; }
+  .coffee-day-count { font-size: 10px; }
+  .coffee-slots { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
+}

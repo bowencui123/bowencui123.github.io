@@ -9,6 +9,8 @@ import { TbBrandOpenai } from "react-icons/tb";
 import { Camera, Cpu, Gauge, Server, Sparkles } from "lucide-react";
 import { hero } from "../siteConfig";
 import VisitCounter from "./VisitCounter";
+import CoffeeChat from "./CoffeeChat";
+import { COFFEE_CHAT_ENDPOINT } from "../utils/coffeeChat";
 const loadResumePreview = () => import("./ResumePreview");
 const ResumePreview = lazy(loadResumePreview);
 
@@ -49,6 +51,7 @@ export default function Hero() {
             onPointerEnter={() => { if (link.preview === "pdf") void loadResumePreview(); }}
             onFocus={() => { if (link.preview === "pdf") void loadResumePreview(); }}
             onClick={event => { if (link.preview === "pdf" && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); setPreview(link); } }}>{link.label}</a>)}
+          {COFFEE_CHAT_ENDPOINT && <CoffeeChat />}
         </div>
         <div className="contact-small">{hero.socialLinks.map((item) => {
           const Icon = socialIcons[item.icon];
