@@ -29,7 +29,8 @@
         "description": { "$ref": "#/$defs/text" },
         "language": { "type": "string", "pattern": "^[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*$" },
         "copyrightName": { "$ref": "#/$defs/text" },
-        "goatcounter": { "type": "string", "pattern": "^[a-z0-9-]*$", "description": "GoatCounter account code (https://CODE.goatcounter.com). Counts visits and shows the visitor count in the sidebar; empty turns it off." }
+        "goatcounter": { "type": "string", "pattern": "^[a-z0-9-]*$", "description": "GoatCounter account code (https://CODE.goatcounter.com). Counts visits and shows the visitor count in the sidebar; empty turns it off." },
+        "coffeeChatEndpoint": { "type": "string", "pattern": "^(https://script\\.google\\.com/(a/macros/[a-z0-9.-]+|macros)/s/[A-Za-z0-9_-]+/exec)?$", "description": "Web app URL of apps-script/coffee-chat (see its README). Shows the Coffee Chat button and booking dialog in the sidebar; empty turns it off." }
       }
     },
     "text": { "type": "string", "minLength": 1 },
