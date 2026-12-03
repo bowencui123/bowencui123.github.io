@@ -43,7 +43,7 @@ export default function VisitCounter() {
   return (
     <div className="visit-counter" title="Unique visitors, counted by GoatCounter">
       <Users aria-hidden="true" />
-      <span><strong>{visitors.toLocaleString("en-US")}</strong> visitors</span>
+      <span><strong>{visitors.toLocaleString("en-US")}</strong> {visitors === 1 ? "visitor" : "visitors"}</span>
     </div>
   );
 }
