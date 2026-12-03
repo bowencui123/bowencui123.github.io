@@ -44,6 +44,20 @@
     color: #333;
 }
 
+/* Phones: a 6em scroll box fits barely one wrapped item, so show the whole list. */
+@media (max-width: 720px) {
+    .news-list {
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    .news-list li {
+        grid-template-columns: 64px 1fr;
+        align-items: baseline;
+        padding: 6px 0;
+    }
+}
+
 .news-ref {
     color: #242424;
     font-weight: 600;

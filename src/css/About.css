@@ -11,6 +11,13 @@
     /* hyphens: auto; */
 }
 
+/* Justified text on a narrow column stretches some lines into large word gaps. */
+@media (max-width: 720px) {
+    .intro-text {
+        text-align: left;
+    }
+}
+
 .callout {
     position: relative;
     display: grid;

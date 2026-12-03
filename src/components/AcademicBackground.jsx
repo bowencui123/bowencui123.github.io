@@ -7,8 +7,8 @@ export default function AcademicBackground() {
     {isSectionVisible(education) && <section className="academic-section" id="education" aria-labelledby="education-heading">
       <h2 className="card-title" id="education-heading">Education</h2>
       <ul className="academic-list education-path">
-        {education.items.map((item, index) => <li className="academic-item" key={`${item.institution}-${index}`}>
-          <span className="school-emblem" aria-hidden="true"><Landmark /></span>
+        {education.items.map((item, index) => <li className={`academic-item${item.logo ? " has-logo" : ""}`} key={`${item.institution}-${index}`}>
+          <span className="school-emblem" aria-hidden="true">{item.logo ? <img className="school-logo" src={item.logo} alt="" loading="lazy" decoding="async" /> : <Landmark />}</span>
           <div className="academic-details">
             <div className="academic-item-heading"><h3>{item.institution}</h3></div>
             <div className="education-meta">{item.degree && <span className="education-degree">{item.degree}</span>}{item.period && <span className="education-period">{item.period}</span>}</div>

@@ -104,7 +104,7 @@
       "type": "object", "additionalProperties": false, "required": ["enabled", "items"],
       "properties": { "enabled": { "type": "boolean" }, "items": { "type": "array", "items": {
         "type": "object", "additionalProperties": false, "required": ["institution"],
-        "properties": { "institution": { "$ref": "#/$defs/text" }, "degree": { "type": "string" }, "field": { "type": "string" }, "period": { "type": "string" }, "location": { "type": "string" }, "description": { "type": "string" } }
+        "properties": { "institution": { "$ref": "#/$defs/text" }, "logo": { "$ref": "#/$defs/asset", "description": "Optional school emblem shown instead of the default icon." }, "degree": { "type": "string" }, "field": { "type": "string" }, "period": { "type": "string" }, "location": { "type": "string" }, "description": { "type": "string" } }
       } } }
     },
     "awards": {
