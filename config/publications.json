@@ -53,6 +53,7 @@
     "link": "https://aclanthology.org/2026.findings-aacl.109/",
     "pdfUrl": "https://arxiv.org/pdf/2609.29067",
     "code": "https://github.com/Deep-Learning-Profiling-Tools/Tilebench",
+    "huggingface": "https://huggingface.co/datasets/bcui2/NCU_report",
     "poster": "/posters/TileBench_Poster.pdf",
     "citation": "B. Cui, Z. Zhou, H. Wu, T. Ramesh, J. Yin, J. Gu, and K. Zhou, “TileBench: A Controlled Benchmark for Performance Evaluation and Bottleneck Diagnosis of Tile-Based Programming Models,” in Findings of the Association for Computational Linguistics: IJCNLP-AACL 2026, 2026. arXiv:2609.29067."
   },
