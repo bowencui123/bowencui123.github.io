@@ -1,0 +1,43 @@
+{
+  "name": "Bowen Cui",
+  "title": "Computer Science Ph.D. Student",
+  "profileImage": "assets/profile/portrait.jpg",
+  "brandLogo": "assets/brand-wordmark.png",
+  "descriptions": [
+    {
+      "icon": "cpu",
+      "text": "GPU Kernels & Accelerators"
+    },
+    {
+      "icon": "gauge",
+      "text": "LLMs for HPC Optimization"
+    },
+    {
+      "icon": "server",
+      "text": "AI Infrastructure"
+    }
+  ],
+  "primaryLinks": [],
+  "socialLinks": [
+    {
+      "label": "Email",
+      "icon": "email",
+      "url": "mailto:bcui2@gmu.edu"
+    },
+    {
+      "label": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/bowencui123"
+    },
+    {
+      "label": "Google Scholar",
+      "icon": "scholar",
+      "url": "https://scholar.google.com/citations?user=Bxt28QQAAAAJ&hl=en"
+    },
+    {
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/bowen-cui-2a2a34233/"
+    }
+  ]
+}

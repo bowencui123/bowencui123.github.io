@@ -1,0 +1,151 @@
+[
+  {
+    "id": "hpc-bench",
+    "image": "assets/publications/hpc-bench.png",
+    "title": "HPC-Bench: A Comprehensive Benchmark for High Performance Computing Codes",
+    "abstract": "Large Language Models (LLMs) have shown strong capabilities in code generation and reasoning, motivating extensive benchmarks for evaluating functional correctness. However, performance optimization in High-Performance Computing (HPC) poses fundamentally different challenges that are not captured by existing evaluations: HPC performance depends on low-level code, intricate memory access patterns, and computational kernels embedded within sophisticated execution contexts. We introduce HPC-Bench, a performance-grounded benchmark for evaluating LLMs as optimizers of computational kernels in realistic HPC workloads, including 114 workloads across 16 HPC computational motifs. HPC-Bench provides a fully automated, end-to-end evaluation pipeline that combines program-level correctness verification with two correctness-gated metrics, Fast@k and Speedup@k, to characterize reliability and speedup under a fixed sampling budget. Our evaluation of three representative LLMs across serial CPU, OpenMP, and CUDA settings shows that stricter speedup requirements substantially reduce the probability of finding a correct and fast optimization. HPC-Bench is available at https://github.com/Deep-Learning-Profiling-Tools/HPC-Bench.",
+    "authors": [
+      {
+        "text": "Bowen Cui",
+        "strong": true
+      },
+      {
+        "text": ", Junyu Yin, Tejas Ramesh, Leo Lim, Oscar Hernandez, and Keren Zhou"
+      }
+    ],
+    "venue": "NeurIPS 2026 E&D",
+    "venueType": "conference",
+    "tags": [
+      "LLMs",
+      "HPC",
+      "Benchmarking",
+      "CUDA"
+    ],
+    "link": "https://arxiv.org/abs/2611.02752",
+    "pdfUrl": "https://arxiv.org/pdf/2611.02752",
+    "code": "https://github.com/Deep-Learning-Profiling-Tools/HPC-Bench",
+    "citation": "B. Cui, J. Yin, T. Ramesh, L. Lim, O. Hernandez, and K. Zhou, “HPC-Bench: A Comprehensive Benchmark for High Performance Computing Codes,” in Advances in Neural Information Processing Systems (NeurIPS), Evaluations & Datasets Track, 2026. arXiv:2611.02752."
+  },
+  {
+    "id": "tilebench",
+    "image": "assets/publications/tilebench.png",
+    "title": "TileBench: A Controlled Benchmark for Performance Evaluation and Bottleneck Diagnosis of Tile-Based Programming Models",
+    "abstract": "Tile-based programming models, such as Triton and cuTile, aim to simplify high-performance kernel development, but their practical performance, tuning behavior, and usability remain difficult to compare systematically. We present TileBench, a controlled benchmark for evaluating Triton and cuTile on NVIDIA B200 GPUs under matched operator semantics and comparable implementation structures. TileBench contains 45 operators covering diverse AI-kernel patterns and memory/computation behaviors. Each task provides a PyTorch reference, verified Triton and cuTile implementations, standardized data-types (dtype) and input-size sweeps, default and autotuned configurations, roofline-based metrics, and profiling-guided diagnosis. Our evaluation shows that performance gaps are workload-dependent: cuTile excels on a small cluster of Tensor-Core/TMA-friendly kernels, while Triton is stronger on many irregular, streaming, and bandwidth-bound operators. We further evaluate LLM-generated cuTile and Triton kernels and find that Triton is consistently more token-efficient than cuTile under the same iterative refinement protocol. TileBench is publicly available at https://github.com/Deep-Learning-Profiling-Tools/Tilebench.",
+    "authors": [
+      {
+        "text": "Bowen Cui*",
+        "strong": true
+      },
+      {
+        "text": ", Zhongchun Zhou*, Hao Wu, Tejas Ramesh, Junyu Yin, Jialiang Gu, and Keren Zhou (* equal contribution)"
+      }
+    ],
+    "venue": "AACL 2026 Findings",
+    "venueType": "conference",
+    "tags": [
+      "Triton",
+      "cuTile",
+      "GPU Kernels",
+      "Benchmarking"
+    ],
+    "link": "https://arxiv.org/abs/2609.29067",
+    "pdfUrl": "https://arxiv.org/pdf/2609.29067",
+    "code": "https://github.com/Deep-Learning-Profiling-Tools/Tilebench",
+    "citation": "B. Cui, Z. Zhou, H. Wu, T. Ramesh, J. Yin, J. Gu, and K. Zhou, “TileBench: A Controlled Benchmark for Performance Evaluation and Bottleneck Diagnosis of Tile-Based Programming Models,” in Findings of the Association for Computational Linguistics: IJCNLP-AACL 2026, 2026. arXiv:2609.29067."
+  },
+  {
+    "id": "snow-water-gcn",
+    "image": "assets/publications/snow-water-gcn.png",
+    "title": "Estimating Regional Snow Water Equivalent Using a Physics-Informed Graph Convolution Network Model",
+    "authors": [
+      {
+        "text": "Wei-Ting Hung, Ziheng Sun, "
+      },
+      {
+        "text": "Bowen Cui",
+        "strong": true
+      },
+      {
+        "text": ", Keren Zhou, Nicoleta Cristea, Justin Pflug, Annie Burgess, and Daniel Tong"
+      }
+    ],
+    "venue": "Earth and Space Science",
+    "venueType": "journal",
+    "tags": [
+      "Graph Neural Networks",
+      "Physics-Informed ML",
+      "Snow Water Equivalent"
+    ],
+    "link": "https://doi.org/10.1029/2025EA004970",
+    "citation": "W.-T. Hung, Z. Sun, B. Cui, K. Zhou, N. Cristea, J. Pflug, A. Burgess, and D. Tong, “Estimating Regional Snow Water Equivalent Using a Physics-Informed Graph Convolution Network Model,” Earth and Space Science, vol. 13, no. 11, e2025EA004970, 2026."
+  },
+  {
+    "id": "llm-hpc-icpp",
+    "image": "assets/publications/llm-hpc-optimization.png",
+    "title": "Comprehensive Evaluation of LLMs in HPC Code Performance Optimization",
+    "authors": [
+      {
+        "text": "Bowen Cui*",
+        "strong": true
+      },
+      {
+        "text": ", Tejas Ramesh*, Oscar Hernandez, and Keren Zhou (* equal contribution)"
+      }
+    ],
+    "venue": "ICPP 2025 Workshop",
+    "venueType": "workshop",
+    "tags": [
+      "LLMs",
+      "Code Optimization",
+      "HPC"
+    ],
+    "link": "https://doi.org/10.1145/3750720.3757280",
+    "citation": "B. Cui, T. Ramesh, O. Hernandez, and K. Zhou, “Comprehensive Evaluation of LLMs in HPC Code Performance Optimization,” in Companion Proceedings of the 54th International Conference on Parallel Processing (ICPP Companion), AI4Dev Workshop, 2025. doi:10.1145/3750720.3757280."
+  },
+  {
+    "id": "llm-perf-understanding",
+    "image": "assets/publications/llm-hpc-optimization.png",
+    "title": "Do Large Language Models Understand Performance Optimization?",
+    "abstract": "Large Language Models (LLMs) have emerged as powerful tools for software development tasks such as code completion, translation, and optimization. However, their ability to generate efficient and correct code, particularly in complex High-Performance Computing (HPC) contexts, has remained underexplored. To address this gap, this paper presents a comprehensive benchmark suite encompassing multiple critical HPC computational motifs to evaluate the performance of code optimized by state-of-the-art LLMs, including OpenAI o1, Claude-3.5, and Llama-3.2. In addition to analyzing basic computational kernels, we developed an agent system that integrates LLMs to assess their effectiveness in real HPC applications. Our evaluation focused on key criteria such as execution time, correctness, and understanding of HPC-specific concepts. We also compared the results with those achieved using traditional HPC optimization tools. Based on the findings, we recognized the strengths of LLMs in understanding human instructions and performing automated code transformations. However, we also identified significant limitations, including their tendency to generate incorrect code and their challenges in comprehending complex control and data flows in sophisticated HPC code.",
+    "authors": [
+      {
+        "text": "Bowen Cui",
+        "strong": true
+      },
+      {
+        "text": ", Tejas Ramesh, Oscar Hernandez, and Keren Zhou"
+      }
+    ],
+    "venue": "arXiv 2025",
+    "venueType": "preprint",
+    "tags": [
+      "LLMs",
+      "Performance Optimization",
+      "HPC"
+    ],
+    "link": "https://arxiv.org/abs/2503.13772",
+    "pdfUrl": "https://arxiv.org/pdf/2503.13772",
+    "citation": "B. Cui, T. Ramesh, O. Hernandez, and K. Zhou, “Do Large Language Models Understand Performance Optimization?,” arXiv preprint arXiv:2503.13772, 2025."
+  },
+  {
+    "id": "drl-portfolio",
+    "image": "assets/publications/drl-portfolio.png",
+    "title": "A Novel Deep Reinforcement Learning Strategy in Financial Portfolio Management",
+    "authors": [
+      {
+        "text": "Bowen Cui",
+        "strong": true
+      },
+      {
+        "text": ", R. Sun, and J. Su"
+      }
+    ],
+    "venue": "ICBDA 2022",
+    "venueType": "conference",
+    "tags": [
+      "Deep Reinforcement Learning",
+      "Portfolio Management"
+    ],
+    "citation": "B. Cui, R. Sun, and J. Su, “A Novel Deep Reinforcement Learning Strategy in Financial Portfolio Management,” in 2022 7th International Conference on Big Data Analytics (ICBDA), 2022, pp. 341–348."
+  }
+]

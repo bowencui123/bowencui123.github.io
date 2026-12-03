@@ -1,0 +1,18 @@
+{
+  "paragraphs": [
+    [
+      { "text": "Hi, I'm " },
+      { "text": "Bowen Cui", "strong": true },
+      { "text": ", a Computer Science Ph.D. student at " },
+      { "text": "George Mason University", "href": "https://cs.gmu.edu/" },
+      { "text": ", advised by Prof. " },
+      { "text": "Keren Zhou", "href": "https://www.jokeren.tech/" },
+      { "text": ". I research " },
+      { "text": "AI infrastructure, GPU kernel performance, and LLM-driven optimization of high-performance computing workloads", "strong": true },
+      { "text": "." }
+    ],
+    [
+      { "text": "My work combines performance benchmarking, compiler and hardware analysis, and reliable code optimization across GPUs and HPC applications. I previously earned an M.A. in Statistics from Washington University in St. Louis and a B.S. in Applied Mathematics from Xi'an Jiaotong-Liverpool University." }
+    ]
+  ]
+}

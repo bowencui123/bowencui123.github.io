@@ -1,0 +1,45 @@
+[
+  {
+    "title": "HPC-Bench",
+    "image": "assets/publications/hpc-bench.png",
+    "meta": "Benchmark",
+    "text": "A benchmark of 114 HPC workloads across 16 computational motifs evaluating LLM-driven optimization in serial CPU, OpenMP and CUDA. It combines reproducible builds, correctness checks and the Fast@k / Speedup@k metrics, and finds that reliable optimization becomes harder as the required speedup increases, particularly on CUDA.",
+    "note": "NeurIPS 2026 Evaluations & Datasets Track (accepted).",
+    "action": "github",
+    "link": "https://github.com/Deep-Learning-Profiling-Tools/HPC-Bench"
+  },
+  {
+    "title": "TileBench",
+    "image": "assets/publications/tilebench.png",
+    "meta": "GPU Kernels",
+    "text": "A controlled benchmark comparing 45 operators in Triton and cuTile on NVIDIA B200. Matched semantics, autotuning, NCU/PTX diagnosis and LLM-generated kernels expose workload-dependent compiler and hardware performance differences.",
+    "action": "github",
+    "link": "https://github.com/Deep-Learning-Profiling-Tools/Tilebench"
+  },
+  {
+    "title": "HPC-Performance-AI",
+    "image": "assets/projects/hpc-performance-ai.jpg",
+    "meta": "HPC Infrastructure",
+    "text": "An end-to-end framework for performance prediction and optimization in HPC applications. Its reproducible benchmark suite spans 45 standalone GPU benchmarks (from HeCBench, RAJAPerf, NPB-GPU, Hetero-Mark and Rodinia), 26 proxy applications and mini-apps, and 13 multi-GPU production applications, all built against one pinned toolchain with standardized build, run and validation.",
+    "note": "Ongoing · DOE Genesis Mission research.",
+    "action": "github",
+    "link": "https://github.com/Deep-Learning-Profiling-Tools/HPC-Performance-AI"
+  },
+  {
+    "title": "ProfileWeaver",
+    "image": "assets/projects/profileweaver.jpg",
+    "meta": "Performance Agents",
+    "text": "An agent skill tree for HPC performance work. A root skill turns a question such as “why is this slow?” into a measurement request and routes it to the cheapest profiler expert: Linux perf, Nsight Systems, Nsight Compute, HPCToolkit, GPA, GVProf or DrGPUM. Each expert runs the same closed loop to return rewrites with a measured speedup and a passing correctness check.",
+    "note": "Works in Claude Code and Codex (PerfSkills repository).",
+    "action": "github",
+    "link": "https://github.com/Deep-Learning-Profiling-Tools/PerfSkills"
+  },
+  {
+    "title": "LLM-Based HPC Optimization Study",
+    "image": "assets/publications/llm-hpc-optimization.png",
+    "meta": "LLM Evaluation",
+    "text": "An earlier study of 24 HPC programs across nine computational domains, comparing LLM-driven serial and parallel optimization against compiler-based tools. Its correctness and performance findings motivated the expanded HPC-Bench evaluation.",
+    "action": "paper",
+    "link": "https://doi.org/10.1145/3750720.3757280"
+  }
+]

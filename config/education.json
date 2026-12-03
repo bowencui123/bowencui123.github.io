@@ -1,0 +1,30 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "institution": "George Mason University",
+      "logo": "assets/logos/gmu.png",
+      "degree": "Ph.D. Student",
+      "field": "Computer Science",
+      "period": "2024.09 – Present",
+      "location": "Fairfax, VA, USA",
+      "description": "Advisor: Prof. Keren Zhou"
+    },
+    {
+      "institution": "Washington University in St. Louis",
+      "logo": "assets/logos/wustl.png",
+      "degree": "M.A.",
+      "field": "Statistics",
+      "period": "2022.09 – 2024.05",
+      "location": "St. Louis, MO, USA"
+    },
+    {
+      "institution": "Xi'an Jiaotong-Liverpool University",
+      "logo": "assets/logos/xjtlu.png",
+      "degree": "B.S.",
+      "field": "Applied Mathematics",
+      "period": "2018.09 – 2022.06",
+      "location": "Suzhou, China"
+    }
+  ]
+}

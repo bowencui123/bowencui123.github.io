@@ -1,0 +1,17 @@
+/* Side-margin PTX / SASS canvases (see CodeRain.jsx). They only cover the empty
+   gutters, so they never sit over content and never take pointer events. */
+.code-rain {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+.code-rain.left { left: 0; }
+.code-rain.right { right: 0; }
+
+@media print {
+  .code-rain { display: none !important; }
+}
