@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import "../css/Projects.css";
-import { Bot, Cpu, FileText, Gauge, ScanEye, Server, Smartphone } from "lucide-react";
+import { Bot, Cpu, FileText, Gauge, ScanEye, Server, Smartphone, Workflow } from "lucide-react";
 import { BsStars } from "react-icons/bs";
 import { FaGithub } from "react-icons/fa";
 import { SiHuggingface } from "react-icons/si";
@@ -25,6 +25,7 @@ const metaIcons = {
   "GPU Kernels": Cpu,
   "HPC Infrastructure": Server,
   "LLM Evaluation": Bot,
+  "Performance Agents": Workflow,
 };
 
 function ProjectMedia({ project }) {

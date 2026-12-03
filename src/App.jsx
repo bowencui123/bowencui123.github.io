@@ -9,6 +9,7 @@ import "./css/Typography.css";
 import News from "./components/News.jsx";
 import Projects from "./components/Projects.jsx";
 import AcademicBackground from "./components/AcademicBackground.jsx";
+import CodeRain from "./components/CodeRain.jsx";
 import { useEffect } from "react";
 
 // Sections render after the browser's own #anchor jump, so links such as
@@ -32,6 +33,7 @@ function App() {
     useInitialHashScroll();
     return (
         <div className="App">
+            <CodeRain />
             <Header />
             <div className="main-layout">
                 <div className="left-hero">

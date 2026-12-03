@@ -11,5 +11,6 @@
   "--theme-color-surface-strong": "#eef0ff", /* Stronger theme surface for project category labels. */
   "--theme-color-translucent": "rgba(88, 96, 155, 0.2)", /* Translucent theme color for light borders and overlays. */
   "--theme-action-color": "#7467df", /* Background color for primary action buttons. */
-  "--theme-action-hover": "#6154cc" /* Hover background color for primary action buttons. */
+  "--theme-action-hover": "#6154cc", /* Hover background color for primary action buttons. */
+  "--theme-code-rain-color": "#64748b" /* PTX / SASS instructions animated in the side margins (6-digit hex). */
 }
