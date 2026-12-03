@@ -8,6 +8,7 @@ import { SiSemanticscholar } from "react-icons/si";
 import { TbBrandOpenai } from "react-icons/tb";
 import { Camera, Cpu, Gauge, Server, Sparkles } from "lucide-react";
 import { hero } from "../siteConfig";
+import VisitCounter from "./VisitCounter";
 const loadResumePreview = () => import("./ResumePreview");
 const ResumePreview = lazy(loadResumePreview);
 
@@ -53,6 +54,7 @@ export default function Hero() {
           const Icon = socialIcons[item.icon];
           return <a key={item.label} aria-label={item.label} title={item.label} href={item.url} target="_blank" rel="noreferrer" className="icon-link">{Icon && <Icon />}</a>;
         })}</div>
+        <VisitCounter />
         <div className="small-text">Last updated: {import.meta.env.VITE_BUILD_DATE}</div>
       </div>
     </div>{preview && <Suspense fallback={null}><ResumePreview url={preview.url} name={hero.name} onClose={() => setPreview(null)} /></Suspense>}</div>
