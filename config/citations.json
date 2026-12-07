@@ -1,7 +1,7 @@
 {
   "enabled": true,
-  "asOf": "2026-12-03",
-  "citations": 24,
+  "asOf": "2026-12-07",
+  "citations": 25,
   "hIndex": 3,
   "i10Index": 1,
   "years": [
@@ -15,16 +15,16 @@
     },
     {
       "year": 2026,
-      "count": 11
+      "count": 12
     }
   ],
   "papers": {
-    "llm-perf-understanding": 10,
+    "llm-perf-understanding": 11,
     "drl-portfolio": 9,
     "llm-hpc-icpp": 5
   },
   "semanticScholar": {
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-07",
     "citations": 15,
     "hIndex": 1,
     "paperCount": 5,
